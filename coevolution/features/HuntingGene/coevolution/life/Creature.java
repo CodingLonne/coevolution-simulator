@@ -8,6 +8,7 @@ public class Creature {
 	private void activateGenes(Genome genome) {
 		original(genome);
 		this.huntingProperty = new SimpleBooleanProperty(genome.getHunting());
+		this.statistics.put("Hunting", huntingProperty);
 	}
 	
 	private boolean canHunt(Creature other) {

@@ -56,7 +56,11 @@
 				<feature name="EnumGenes"/>
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
-			<feature name="Infographics"/>
+			<or name="Infographics">
+				<feature name="List"/>
+				<feature name="Graph"/>
+				<feature name="BarChart"/>
+			</or>
 		</and>
 	</struct>
 	<constraints>
@@ -174,5 +178,6 @@
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="DisengageHunt"/>
+		<feature name="DisengageHuntGene"/>
 	</featureOrder>
 </featureModel>

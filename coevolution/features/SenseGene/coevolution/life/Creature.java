@@ -8,6 +8,7 @@ public class Creature {
 	private void activateGenes(Genome genome) {
 		original(genome);
 		this.senseProperty = new SimpleDoubleProperty(genome.getSense());
+		this.statistics.put("Sense", senseProperty);
 	}
 	
 	private double getStepCost(double speed) {

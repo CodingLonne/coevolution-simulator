@@ -9,6 +9,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
 import javafx.event.EventHandler;
+import javafx.beans.Observable;
+
+import java.util.HashMap;
+import java.util.List;
+
 import coevolution.environment.World;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -16,31 +21,27 @@ import javafx.scene.control.ListView;
 import javafx.collections.ObservableList;
 import javafx.util.Callback;
 import javafx.scene.control.ListCell;
+import java.util.Map;
+import javafx.beans.value.ObservableValue;
+import java.util.ArrayList;
 
 
 public class GraphPane extends VBox{
 	
 	private BarChart<String, Number> barchart;
 	
-	private ListView<Creature> entityListView;
+	private ObservableList<Creature> creatures; 
 	
-	private ObservableList<Creature> creatures;
+	Rectangle rHist = new Rectangle(450.0, 200.0, Color.MAROON);
 	
-	public class CreatureCellFactory implements Callback<ListView<Creature>, ListCell<Creature>> {
-	    @Override
-	    public ListCell<Creature> call(ListView<Creature> param) {
-	        return new ListCell<Creature>(){
-	            @Override
-	            protected void updateItem(Creature creature, boolean empty) {
-	                super.updateItem(creature, empty);
-	                if (empty || creature == null) {
-	                    setText(null);
-	                } else {
-	                    setText(String.format("Pos: [%.2f, %.2f], Speed: %.2f, Energy: %.2f", creature.getX(), creature.getY(), creature.getSpeed(), creature.getEnergy()));
-	                }
-	            }
-	        };
-	    }
+	Rectangle rGraph = new Rectangle(450.0, 200.0, Color.PINK);
+	
+	// show a property's value rather than "DoubleProperty [value: ...]"
+	private Object valueOf(Observable observable) {
+		if (observable instanceof ObservableValue) {
+			return ((ObservableValue<?>) observable).getValue();
+		}
+		return observable;
 	}
 	
 	public void update(World world) {
@@ -53,72 +54,50 @@ public class GraphPane extends VBox{
 	    entityListView.refresh();
 	}
 	
-	
-	public GraphPane(World world){
-		
-		creatures = FXCollections.observableArrayList(world.getCreatures());
-		
-		Button toHistogramViewButton = new Button("Histogram View");
-		
-		Button toGraphViewButton = new Button("Graph View");
-		
-		Button toEntityListButton = new Button("Entity List");
-		
-		HBox column = new HBox(toHistogramViewButton, toGraphViewButton, toEntityListButton);
-		
-		Rectangle rHist = new Rectangle(450.0, 200.0, Color.MAROON);
-		
-		Rectangle rGraph = new Rectangle(450.0, 200.0, Color.PINK);
-		
-		entityListView = new ListView<Creature>(creatures);
-		entityListView.setCellFactory(new CreatureCellFactory());
+	private List<Button> addButtons(World world){
+		List<Button> buttons = new ArrayList<Button>();
 
-		final World w = world;
+		Button histogramButton = new Button("Histogram View");
+		histogramButton.setOnAction(new EventHandler<ActionEvent>() {
+			public void handle(ActionEvent e) {
+				getChildren().set(getChildren().size() - 1, rHist);
+			}
+		});
+		buttons.add(histogramButton);
+
+		Button graphButton = new Button("Graph View");
+		graphButton.setOnAction(new EventHandler<ActionEvent>() {
+			public void handle(ActionEvent e) {
+				getChildren().set(getChildren().size() - 1, rGraph);
+			}
+		});
+		buttons.add(graphButton);
+		
 		AnimationTimer timer = new AnimationTimer() {
 		    private long last = 0;
+
 		    @Override
 		    public void handle(long now) {
-		    	// Update list every 3 seconds
 		        if (now - last > 3000000000L) {
 		            last = now;
 		            if (entityListView.getScene() != null) {
-		                update(w);
+		                update(world);
 		            }
 		        }
 		    }
 		};
 		timer.start();
+
+		return buttons;
+	}
+	
+	public GraphPane(World world){
+		this.creatures = FXCollections.observableArrayList(world.getCreatures());
 		
-		EventHandler<ActionEvent> colourMaroon = new EventHandler<ActionEvent>() {
-			public void handle(ActionEvent e) {
-				getChildren().set(getChildren().size()-1, rHist);
-			}
-		};
-		
-		toHistogramViewButton.setOnAction(colourMaroon);
-		
-		EventHandler<ActionEvent> colourMagenta = new EventHandler<ActionEvent>() {
-			public void handle(ActionEvent e) {
-				getChildren().set(getChildren().size()-1, rGraph);
-			}
-		};
-		
-		toGraphViewButton.setOnAction(colourMagenta);
-		
-		
-		EventHandler<ActionEvent> colourBlue = new EventHandler<ActionEvent>() {
-			public void handle(ActionEvent e) {
-				getChildren().set(getChildren().size()-1, entityListView);
-			}
-		};
-		
-		toEntityListButton.setOnAction(colourBlue);
-		
-		getChildren().addAll(column, rHist);
-		
-		
-		
-		
+		HBox row = new HBox();
+		row.getChildren().addAll(addButtons(world));
+		getChildren().addAll(row, rHist);
+
     }
 }
 
