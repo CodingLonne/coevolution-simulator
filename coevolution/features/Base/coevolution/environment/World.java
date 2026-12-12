@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class World {
+	private static int nextID;
 	public interface WorldListener {
 		void spawnCreature(Creature creature);
 		void despawnCreature(Creature creature);
@@ -78,6 +79,12 @@ public class World {
 	
 	public CentralConfig getConfig() {
 		return config;
+	}
+	
+	public int claimNextId() {
+		int claimedId = nextID;
+		nextID += 1;
+		return claimedId;
 	}
 	
 }

@@ -14,7 +14,7 @@ public class Genome {
 	
 	public Genome getMutatedClone() {
 		Genome genome = original();
-		genome.setSense(this.mutateContinuousGene(sense));
+		genome.setSense(this.mutatePositiveContinuousGene(sense));
 		return genome;
 	}
 	

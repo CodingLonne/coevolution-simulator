@@ -6,9 +6,15 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-	private IntegerProperty fpsProperty = new SimpleIntegerProperty(50);
-	private DoubleProperty defaultRadiusProperty = new SimpleDoubleProperty(15);
-	private DoubleProperty defaultSpeedProperty = new SimpleDoubleProperty(1.4);
+	private IntegerProperty fpsProperty;
+	private DoubleProperty defaultRadiusProperty;
+	private DoubleProperty defaultSpeedProperty;
+	
+	public CentralConfig() {
+		this.fpsProperty = new SimpleIntegerProperty(50);
+		this.defaultRadiusProperty = new SimpleDoubleProperty(15);
+		this.defaultSpeedProperty = new SimpleDoubleProperty(1.4);
+	}
 	
 	public int getFps() {
 		return fpsProperty.get();

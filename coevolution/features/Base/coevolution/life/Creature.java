@@ -16,19 +16,41 @@ public class Creature extends MoveableEntity {
     public void step() {
     	// look around
     	Perception perception = getWorld().perceive(this);
+    	// if necessity -> go there (necessities are reserved for when survival is at stake)
+    	Entity closestNecessity = perception.getClosestNecessity();
+    	if (closestNecessity != null) {
+    		reactNecessity(closestNecessity);
+    		return;
+    	}
     	// if threat -> run
     	Entity closestThreat = perception.getClosestThreat();
     	if (closestThreat != null) {
-    		this.moveAwayFromEntity(closestThreat, getSpeed());
+    		reactThreat(closestThreat);
     		return;
     	}
     	// if desire -> walk towards
     	Entity closestDesire = perception.getClosestDesire();
     	if (closestDesire != null) {
-    		this.moveToEntity(closestDesire, getSpeed());
+    		reactDesire(closestDesire);
     		return;
     	}
     	// else wander
+    	wander();
+    }
+    
+    private void reactNecessity(Entity necessity) {
+    	this.moveToEntity(necessity, getSpeed());
+    }
+    
+    private void reactThreat(Entity threat) {
+    	this.moveAwayFromEntity(threat, getSpeed());
+    }
+    
+    private void reactDesire(Entity desire) {
+    	this.moveToEntity(desire, getSpeed());
+    }
+    
+    private void wander() {
     	if (getWorld().isInWorld(this)) {
     		this.moveForward(getSpeed());
     	} else {

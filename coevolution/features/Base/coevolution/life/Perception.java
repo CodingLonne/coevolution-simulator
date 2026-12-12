@@ -26,13 +26,21 @@ public class Perception {
         this.world = inWorld;
     }
     
-    // simplify all information into desires and threats, features extend this as needed
+    // simplify all information into necesities, desires and threats, features extend this as needed
+    public List<Entity> getNecessities() {
+    	return new ArrayList<Entity>();
+    }
+    
     public List<Entity> getDesires() {
     	return new ArrayList<Entity>();
     }
     
     public List<Entity> getThreats() {
     	return new ArrayList<Entity>();
+    }
+    
+    public Entity getClosestNecessity() {
+    	return getNecessities().stream().sorted(byDistance).findFirst().orElse(null);
     }
     
     public Entity getClosestDesire() {

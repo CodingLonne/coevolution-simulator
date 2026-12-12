@@ -1,5 +1,9 @@
 package coevolution.environment;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import coevolution.life.Creature;
 import coevolution.life.Perception;
 import javafx.collections.FXCollections;
@@ -21,7 +25,7 @@ public class World {
 
     public void step() {
         original();
-        if (foods.size() < this.getConfig().getMaxFoodSpawned() && Math.random() < this.getConfig().getFoodSpawnChancePerTick()) spawnFood();
+        if (foods.size() < this.getConfig().getMaxFoodSpawned() && Math.random() < this.getConfig().getFoodSpawnChancePerTick()) { spawnFood(); }
     }
     
     public Perception perceive(Creature creature) {

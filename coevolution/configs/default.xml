@@ -8,20 +8,32 @@
 	<feature automatic="selected" name="Reproduction"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
+	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
+	<feature automatic="selected" name="ShortTermMemorySleep"/>
+	<feature automatic="selected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>
+	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
+	<feature manual="selected" name="Expiration"/>
+	<feature name="MorningRespawn"/>
+	<feature automatic="selected" name="FoodFromPrey"/>
+	<feature automatic="selected" manual="selected" name="Hunting"/>
+	<feature manual="selected" name="SizeBasedHunting"/>
+	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" name="Sleep"/>
-	<feature automatic="unselected" name="Naps"/>
-	<feature manual="selected" name="NightSleep"/>
+	<feature manual="selected" name="Naps"/>
+	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
+	<feature name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature manual="selected" name="SizeGene"/>
-	<feature name="Hunting"/>
+	<feature automatic="selected" manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
+	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
-	<feature manual="selected" name="BasicMutation"/>
-	<feature automatic="unselected" name="NormalDistributionMutation"/>
+	<feature automatic="unselected" name="BasicMutation"/>
+	<feature manual="selected" name="NormalDistributionMutation"/>
+	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature name="Infographics"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>

@@ -23,7 +23,7 @@ public class WorldView {
                         dot.centerXProperty().bind(f.xProperty().add(centerXProperty()));
                         dot.centerYProperty().bind(f.yProperty().add(centerYProperty()));
                         dot.radiusProperty().bind(f.radiusProperty());
-                        dot.setFill(OurColors.foodColor);
+                        dot.setFill(OurColors.foodColor);                        
                         foodBodies.put(f, dot);
                         getChildren().add(dot);
                     }

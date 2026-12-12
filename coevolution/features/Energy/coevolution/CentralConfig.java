@@ -6,20 +6,10 @@ import javafx.beans.property.SimpleIntegerProperty;
 public class CentralConfig {
     private DoubleProperty fullEnergyProperty;
     private DoubleProperty creatureDensityProperty;
-    private IntegerProperty foodEnergyValueProperty;
-    private IntegerProperty foodRequiredForSurvivalProperty;
-    private IntegerProperty foodRequiredPerReproductionProperty;
-    private DoubleProperty foodSpawnChancePerTickProperty;
-    private IntegerProperty maxFoodSpawnedProperty;
 
     public CentralConfig() {
         this.fullEnergyProperty = new SimpleDoubleProperty(2000);
         this.creatureDensityProperty = new SimpleDoubleProperty(0.0001);
-        this.foodEnergyValueProperty = new SimpleIntegerProperty(100);
-        this.foodRequiredForSurvivalProperty = new SimpleIntegerProperty(1);
-        this.foodRequiredPerReproductionProperty = new SimpleIntegerProperty(1);
-        this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.01);
-        this.maxFoodSpawnedProperty = new SimpleIntegerProperty(50);
     }
 
     public double getFullEnergy() {

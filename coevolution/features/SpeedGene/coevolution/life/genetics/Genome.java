@@ -14,7 +14,7 @@ public class Genome {
 	
 	public Genome getMutatedClone() {
 		Genome genome = original();
-		genome.setSpeed(this.mutateContinuousGene(speed));
+		genome.setSpeed(this.mutatePositiveContinuousGene(speed));
 		return genome;
 	}
 	

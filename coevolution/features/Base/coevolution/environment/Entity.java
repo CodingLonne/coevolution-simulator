@@ -3,6 +3,7 @@ package coevolution.environment;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public abstract class Entity {
+	private int id;
 	private World world;
 	private SimpleDoubleProperty xProperty;
     private SimpleDoubleProperty yProperty;
@@ -10,6 +11,7 @@ public abstract class Entity {
     
     public Entity(World world, double x, double y, double radius) {
     	this.world = world;
+    	this.id = world.claimNextId();
     	this.xProperty = new SimpleDoubleProperty(x);
     	this.yProperty = new SimpleDoubleProperty(y);
     	this.radiusProperty = new SimpleDoubleProperty(radius);
@@ -72,5 +74,9 @@ public abstract class Entity {
 
     public void setWorld(World world) {
         this.world = world;
+    }
+    
+    public int getId() {
+    	return id;
     }
 }

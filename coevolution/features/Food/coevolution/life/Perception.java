@@ -28,7 +28,17 @@ public class Perception {
     	return this.seenFoods.stream().sorted(byDistance).findFirst().orElse(null);
     }
     
-    // clasify foods as desires
+    // clasify foods as necessities or desires 
+    public List<Entity> getNecessities() {
+    	if (getOwner().getFoodEatenToday() < getWorld().getConfig().getFoodRequiredForSurvival()) {
+    		List<Entity> necessities = original();
+    		necessities.addAll(seenFoods);
+    		return necessities;
+    	} else {
+    		return original();
+    	}
+    }
+    
     public List<Entity> getDesires() {
     	List<Entity> desires = original();
     	desires.addAll(seenFoods);

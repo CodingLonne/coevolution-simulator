@@ -18,6 +18,4 @@ public class Creature {
 	private void birthPotentialChildren() {
 		throw new NotImplementedException("Feature Reproduction should enable either AsexualReproduction or SexualReproduction");
 	}
-	
-	
 }
