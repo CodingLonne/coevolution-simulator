@@ -43,6 +43,9 @@
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
 			<feature name="Infographics"/>
+			<and name="Structures">
+				<feature name="Shelters"/>
+			</and>
 		</and>
 	</struct>
 	<constraints>
@@ -70,6 +73,12 @@
 				<var>Reproduction</var>
 			</imp>
 		</rule>
+		<rule>
+			<imp>
+				<var>Shelters</var>
+				<var>Sleep</var>
+			</imp>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -95,5 +104,7 @@
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
+		<feature name="Structures"/>
+		<feature name="Shelters"/>
 	</featureOrder>
 </featureModel>
