@@ -11,7 +11,7 @@ public class Genome {
 	private double mutatePositiveContinuousGene(double original) {
 		double offset = getRandom().nextGaussian() * getConfig().getStandardDeviationMutation();
 		if (offset > 0) {
-			return original * offset;
+			return original * (1 + offset);
 		} else {
 			return original / (1 - offset);
 		}
