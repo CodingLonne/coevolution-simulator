@@ -38,5 +38,5 @@
 	<feature automatic="selected" name="Infographics"/>
 	<feature manual="selected" name="List"/>
 	<feature name="Graph"/>
-	<feature name="BarChart"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>

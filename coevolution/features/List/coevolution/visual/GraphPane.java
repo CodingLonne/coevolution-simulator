@@ -68,13 +68,20 @@ public class GraphPane extends VBox{
 		}
 	}
 	
+	public void update(World world) {
+		original(world);
+		// re-run updateItem on the visible cells so changed values show
+	    entityListView.refresh();
+	}
+	
 	private List<Button> addButtons(World world){
 		List<Button> buttons = original(world);
 		Button toEntityListButton = new Button("Entity List");
 		buttons.add(toEntityListButton);
-		creatures = FXCollections.observableArrayList(world.getCreatures());
+		
 		entityListView = new ListView<Creature>(creatures);
 		entityListView.setCellFactory(new CreatureCellFactory());
+		entityListView.setPrefSize(450, 900);
 		EventHandler<ActionEvent> toEntityList = new EventHandler<ActionEvent>() {
 			public void handle(ActionEvent e) {
 				getChildren().set(getChildren().size()-1, entityListView);

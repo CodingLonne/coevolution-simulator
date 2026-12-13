@@ -59,7 +59,7 @@
 			<or name="Infographics">
 				<feature name="List"/>
 				<feature name="Graph"/>
-				<feature name="BarChart"/>
+				<feature name="Histogram"/>
 			</or>
 		</and>
 	</struct>
@@ -179,5 +179,8 @@
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="DisengageHunt"/>
 		<feature name="DisengageHuntGene"/>
+		<feature name="List"/>
+		<feature name="Graph"/>
+		<feature name="Histogram"/>
 	</featureOrder>
 </featureModel>
