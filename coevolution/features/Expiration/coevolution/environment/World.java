@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class World {
     public void spawnFood() {
-        double[] p = getRandomPosition();
+        double[] p = getRandomFoodPosition();
         int exp = randomFoodExpirationTime();
         
         foods.add(new Food(this, p[0], p[1], getConfig().getFoodEnergyValue(), exp));

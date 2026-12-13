@@ -23,6 +23,18 @@ public class World {
 		shelters.add(new Shelter(this, x, y, capacity));
 	}
 	
+	public boolean isFreeForStructure(Structure candidate) {
+		if (!original(candidate)) {
+			return false;
+		}
+		for (Shelter shelter : shelters) {
+			if (shelter.distanceToBorder(candidate) < candidate.getRadius()) {
+				return false;
+			}
+		}
+		return true;
+	}
+	
 	public Shelter getClosestShelter(Entity entity) {
 		Shelter closestShelter = null;
 		double leastDistance = Double.MAX_VALUE;

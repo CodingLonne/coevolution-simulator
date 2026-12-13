@@ -61,6 +61,10 @@
 				<and name="Shelters">
 					<feature hidden="true" name="ShelterProtection"/>
 				</and>
+				<and name="WaterPond">
+					<feature name="WaterNeed"/>
+					<feature hidden="true" name="NoFoodInPonds"/>
+				</and>
 			</and>
 		</and>
 	</struct>
@@ -96,8 +100,6 @@
 			<imp>
 				<var>Shelters</var>
 				<var>Sleep</var>
-				<var>SizeBasedHunting</var>
-				<var>SizeGene</var>
 			</imp>
 		</rule>
 		<rule>
@@ -154,6 +156,21 @@
 				</conj>
 			</eq>
 		</rule>
+		<rule>
+			<imp>
+				<var>WaterNeed</var>
+				<var>Sleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<var>NoFoodInPonds</var>
+				<conj>
+					<var>Food</var>
+					<var>WaterPond</var>
+				</conj>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -193,5 +210,9 @@
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="DisengageHunt"/>
 		<feature name="ShelterProtection"/>
+		<feature name="DisengageHuntGene"/>
+		<feature name="WaterPond"/>
+		<feature name="WaterNeed"/>
+		<feature name="NoFoodInPonds"/>
 	</featureOrder>
 </featureModel>
