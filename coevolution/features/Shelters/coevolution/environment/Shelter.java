@@ -32,10 +32,6 @@ public class Shelter extends Structure {
 		return creatures.size() < capacity;
 	}
 	
-	public boolean isInShelter(Creature creature) {
-		return creatures.contains(creature);
-	}
-	
 	public boolean contains(Entity entity) {
 		return Math.abs(entity.getX() - getX()) <= getRadius()
 			&& Math.abs(entity.getY() - getY()) <= getRadius();
@@ -45,13 +41,5 @@ public class Shelter extends Structure {
 		double dx = Math.max(0, Math.abs(entity.getX() - getX()) - getRadius());
 		double dy = Math.max(0, Math.abs(entity.getY() - getY()) - getRadius());
 		return Math.sqrt(dx*dx + dy*dy);
-	}
-	
-	public int getCapacity() {
-		return capacity;
-	}
-	
-	public List<Creature> getCreatures() {
-		return creatures;
 	}
 }

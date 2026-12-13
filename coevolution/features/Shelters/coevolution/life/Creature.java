@@ -1,14 +1,9 @@
 package coevolution.life;
 
 import coevolution.environment.Shelter;
-import coevolution.environment.World;
 
 public class Creature {
 	private Shelter shelter;
-	
-	public Creature(World world, double x, double y, double lookingAt) {
-		this.shelter = null;
-	}
 	
 	private boolean isSafeSleepPlace() {
 		return original() || isSheltered();
@@ -16,10 +11,6 @@ public class Creature {
 	
 	public boolean isSheltered() {
 		return shelter != null;
-	}
-	
-	public Shelter getShelter() {
-		return shelter;
 	}
 	
 	public boolean shelter(Shelter target) {
@@ -71,11 +62,9 @@ public class Creature {
 			original(speed);
 			return;
 		}
-		if (target.contains(this)) {
-			if (this.shelter(target)) {
-				this.fallAsleep();
-				return;
-			}
+		if (target.contains(this) && this.shelter(target)) {
+			this.fallAsleep();
+			return;
 		}
 		this.moveToEntity(target, speed);
 	}

@@ -58,7 +58,9 @@
 			<feature mandatory="true" name="LiveConfig"/>
 			<feature name="Infographics"/>
 			<and name="Structures">
-				<feature name="Shelters"/>
+				<and name="Shelters">
+					<feature hidden="true" name="ShelterProtection"/>
+				</and>
 			</and>
 		</and>
 	</struct>
@@ -143,6 +145,15 @@
 				<var>DisengageHunt</var>
 			</imp>
 		</rule>
+		<rule>
+			<eq>
+				<var>ShelterProtection</var>
+				<conj>
+					<var>Hunting</var>
+					<var>Shelters</var>
+				</conj>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -181,5 +192,6 @@
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="DisengageHunt"/>
+		<feature name="ShelterProtection"/>
 	</featureOrder>
 </featureModel>

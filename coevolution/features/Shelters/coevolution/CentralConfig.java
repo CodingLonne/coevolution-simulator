@@ -6,7 +6,7 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-	// radius of a shelter per creature it can hold
+	// radius of a shelter
 	private DoubleProperty defaultShelterRadiusProperty;
 	// how many creatures fit in one shelter
 	private IntegerProperty shelterCapacityProperty;

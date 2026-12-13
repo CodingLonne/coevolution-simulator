@@ -22,20 +22,21 @@
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
-	<feature automatic="unselected" name="NightSleep"/>
+	<feature automatic="unselected" name="Naps"/>
+	<feature manual="selected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
-	<feature name="HuntingGene"/>
+	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature automatic="selected" manual="selected" name="SizeGene"/>
+	<feature manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
-	<feature automatic="unselected" name="BasicMutation"/>
-	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature name="EnumGenes"/>
+	<feature manual="selected" name="BasicMutation"/>
+	<feature automatic="unselected" name="NormalDistributionMutation"/>
+	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature name="Infographics"/>
-	<feature automatic="selected" manual="selected" name="Structures"/>
+	<feature automatic="selected" name="Structures"/>
 	<feature manual="selected" name="Shelters"/>
+	<feature automatic="selected" name="ShelterProtection"/>
 </configuration>

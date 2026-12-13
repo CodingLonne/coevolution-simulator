@@ -2,11 +2,11 @@ package coevolution.environment;
 
 import coevolution.CentralConfig;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import java.util.ArrayList;
+import java.util.List;
 
 public class World {
-	private final ObservableList<Shelter> shelters = FXCollections.observableArrayList();
+	private final List<Shelter> shelters = new ArrayList<Shelter>();
 	
 	public World(CentralConfig config) {
 		for (int i = 0; i < config.getShelterCount(); i++) {
@@ -15,18 +15,12 @@ public class World {
 		}
 	}
 	
-	public ObservableList<Shelter> getShelters() {
+	public List<Shelter> getShelters() {
 		return shelters;
 	}
 	
-	public Shelter createShelterAt(double x, double y, int capacity) {
-		Shelter shelter = new Shelter(this, x, y, capacity);
-		shelters.add(shelter);
-		return shelter;
-	}
-	
-	public void removeShelter(Shelter shelter) {
-		shelters.remove(shelter);
+	public void createShelterAt(double x, double y, int capacity) {
+		shelters.add(new Shelter(this, x, y, capacity));
 	}
 	
 	public Shelter getClosestShelter(Entity entity) {
