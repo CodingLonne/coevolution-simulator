@@ -2,15 +2,18 @@ package coevolution.life;
 
 import coevolution.environment.Entity;
 import coevolution.environment.World;
+import coevolution.life.resources.LiveResources;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class Creature extends MoveableEntity {
 	private DoubleProperty speedProperty;
+	private LiveResources resources;
 	
     public Creature(World world, double x, double y, double lookingAt) {
     	super(world, x, y, world.getConfig().getDefaultRadius(), lookingAt);
     	this.speedProperty = new SimpleDoubleProperty(world.getConfig().getDefaultSpeed());
+    	this.resources = LiveResources.empty();
     }
     
     public void step() {
@@ -70,8 +73,12 @@ public class Creature extends MoveableEntity {
         return speedProperty;
     }
     
-    private boolean hasNecesities() {
-    	return true;
+    public LiveResources getResources() {
+    	return resources;
+    }
+    
+    public Resources getRemainingResources() {
+    	return resources;
     }
     
     public void die() {

@@ -1,5 +1,6 @@
 package coevolution.life;
 
+import coevolution.life.resources.Resources;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
@@ -39,8 +40,20 @@ public class Creature {
     	return !getWorld().isInWorld(this);
     }
     
+    private boolean hasNecesities() { 
+    	return original() && getResources().isEnoughFor(Resources.minSurvivalResources(getWorld().getConfig()));
+    }
+    
     private void consumeNecesities() {
-    	return;
+    	getResources().subtract(Resources.minSurvivalResources(getWorld().getConfig()));
+    }
+    
+    public Resources getRemainingResources() {
+    	if (isSleeping()) {
+    		return original();
+    	} else {
+    		return original().minus(Resources.minSurvivalResources(getWorld().getConfig()));
+    	}
     }
     
     // methods while sleeping

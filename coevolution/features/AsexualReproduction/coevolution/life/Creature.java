@@ -3,6 +3,7 @@ package coevolution.life;
 import java.util.ArrayList;
 
 import coevolution.environment.World;
+import coevolution.life.resources.Resources;
 
 public class Creature {
 	private void birthPotentialChildren() {
@@ -17,6 +18,7 @@ public class Creature {
 	private Creature makeChild() {
 		Creature child = getWorld().spawnCreatureAt(this.getX(), this.getY(), this.getLookingAt());
 		child.setEnergy(0);
+		getResources().subtract(Resources.neededReproductionResources(getWorld().getConfig()));
 		return child;
 	}
 }

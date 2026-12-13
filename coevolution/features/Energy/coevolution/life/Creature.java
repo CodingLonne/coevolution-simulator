@@ -1,6 +1,7 @@
 package coevolution.life;
 
 import coevolution.environment.World;
+import coevolution.life.resources.Resources;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import java.util.ArrayList;
@@ -62,6 +63,10 @@ public class Creature {
 		// derived from kinetic formula: 0.5*m*v^2
 		return 0.5*mass*getSpeed()*getSpeed();
 	}
+	
+	private boolean hasNecesities() { 
+    	return true;
+    }
 
 	public double getEnergy() {
 		return energyProperty.get();
