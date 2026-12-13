@@ -37,6 +37,6 @@
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" name="Infographics"/>
 	<feature manual="selected" name="List"/>
-	<feature name="Graph"/>
+	<feature manual="selected" name="Graph"/>
 	<feature manual="selected" name="Histogram"/>
 </configuration>

@@ -1,8 +1,6 @@
 package coevolution.visual;
-import coevolution.life.Creature;
 import javafx.animation.AnimationTimer;
 import javafx.scene.layout.HBox;
-import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.chart.BarChart;
@@ -13,9 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.shape.Rectangle;
 import javafx.event.EventHandler;
 import javafx.beans.Observable;
-
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import coevolution.environment.World;
@@ -52,7 +48,8 @@ public class GraphPane extends VBox{
 			if(label.equals("ID")) { //Skip uninteresting ID label
 				continue;
 			}
-				
+			
+			// Extract values of label from all creatures
 			List<Object> values = new ArrayList<Object>();
 			for (Creature c : creatures) {
 				values.add(toValue(c.getStatistics().get(label)));
@@ -86,6 +83,7 @@ public class GraphPane extends VBox{
 		chart.setCategoryGap(1);
 		chart.setBarGap(0);
 			
+		//Store data series for later updates
 		XYChart.Series<String, Number> series = new XYChart.Series<String, Number>();
 		chart.getData().add(series);
 		histograms.put(label, series);

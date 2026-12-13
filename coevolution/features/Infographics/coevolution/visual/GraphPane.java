@@ -31,7 +31,7 @@ public class GraphPane extends VBox{
 	private ObservableList<Creature> creatures; 
 
 	
-	Rectangle rGraph = new Rectangle(450.0, 900.0, Color.PINK);
+	Rectangle rFill = new Rectangle(450.0, 900.0, Color.GREY);
 	
 	// show a property's value rather than "DoubleProperty [value: ...]"
 	private Object valueOf(Observable observable) {
@@ -51,14 +51,6 @@ public class GraphPane extends VBox{
 	
 	private List<Button> addButtons(World world){
 		List<Button> buttons = new ArrayList<Button>();
-
-		Button graphButton = new Button("Graph View");
-		graphButton.setOnAction(new EventHandler<ActionEvent>() {
-			public void handle(ActionEvent e) {
-				getChildren().set(getChildren().size() - 1, rGraph);
-			}
-		});
-		buttons.add(graphButton);
 		
 		AnimationTimer timer = new AnimationTimer() {
 		    private long last = 0;
@@ -81,7 +73,7 @@ public class GraphPane extends VBox{
 		
 		HBox row = new HBox();
 		row.getChildren().addAll(addButtons(world));
-		getChildren().addAll(row, rGraph);
+		getChildren().addAll(row, rFill);
 
     }
 }
