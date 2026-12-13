@@ -15,8 +15,9 @@
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
-	<feature manual="selected" name="Expiration"/>
-	<feature name="MorningRespawn"/>
+	<feature name="Expiration"/>
+	<feature automatic="selected" manual="selected" name="MorningRespawn"/>
+	<feature manual="selected" name="FoodAllAtOnce"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>

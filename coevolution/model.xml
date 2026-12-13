@@ -30,7 +30,9 @@
 					<feature name="FoodRequirementReproduction"/>
 					<or name="FoodDistributionMethods">
 						<feature name="Expiration"/>
-						<feature name="MorningRespawn"/>
+						<and name="MorningRespawn">
+							<feature name="FoodAllAtOnce"/>
+						</and>
 					</or>
 					<feature name="FoodFromPrey"/>
 				</and>
