@@ -43,6 +43,7 @@
 						<graphics key="collapsed" value="false"/>
 						<feature name="Expiration"/>
 						<and name="MorningRespawn">
+							<graphics key="collapsed" value="false"/>
 							<feature name="FoodAllAtOnce"/>
 						</and>
 					</or>
@@ -110,8 +111,6 @@
 			<imp>
 				<var>SizeBasedHunting</var>
 				<var>SizeGene</var>
-				<var>FoodRequirementReproduction</var>
-				<var>Reproduction</var>
 			</imp>
 		</rule>
 		<rule>
@@ -202,13 +201,6 @@
 				<var>MorningRespawn</var>
 				<var>NightSleep</var>
 			</imp>
-			<eq>
-				<var>NoFoodInPonds</var>
-				<conj>
-					<var>Food</var>
-					<var>WaterPond</var>
-				</conj>
-			</eq>
 		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
@@ -254,13 +246,12 @@
 		<feature name="DisengageHuntGene"/>
 		<feature name="BirthAtWakeUp"/>
 		<feature name="ShelterProtection"/>
-		<feature name="DisengageHuntGene"/>
 		<feature name="WaterPond"/>
 		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
-		<feature name="DisengageHuntGene"/>
 		<feature name="List"/>
 		<feature name="Graph"/>
 		<feature name="Histogram"/>
+		<feature name="FoodAllAtOnce"/>
 	</featureOrder>
 </featureModel>
