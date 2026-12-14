@@ -11,6 +11,7 @@ public class Creature {
 			this.huntingProperty = new SimpleBooleanProperty(genome.getHunting());
 		} else {
 			this.huntingProperty.set(genome.getHunting());
+      this.statistics.put("Hunting", huntingProperty);
 		}
 	}
 	

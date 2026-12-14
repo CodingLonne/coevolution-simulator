@@ -32,15 +32,12 @@
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
-	<feature manual="selected" name="BasicMutation"/>
-	<feature automatic="unselected" name="NormalDistributionMutation"/>
+	<feature automatic="unselected" name="BasicMutation"/>
+	<feature manual="selected" name="NormalDistributionMutation"/>
 	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Infographics"/>
-	<feature automatic="selected" name="Structures"/>
-	<feature manual="selected" name="Shelters"/>
-	<feature automatic="selected" name="ShelterProtection"/>
-	<feature automatic="selected" manual="selected" name="WaterPond"/>
-	<feature manual="selected" name="WaterNeed"/>
-	<feature automatic="selected" name="NoFoodInPonds"/>
+	<feature automatic="selected" name="Infographics"/>
+	<feature manual="selected" name="List"/>
+	<feature manual="selected" name="Graph"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>

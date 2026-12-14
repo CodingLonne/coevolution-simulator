@@ -1,16 +1,26 @@
 package coevolution.life;
 
 import coevolution.environment.Entity;
+import java.util.HashMap;
 import coevolution.environment.World;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.Observable;
 
 public class Creature extends MoveableEntity {
 	private DoubleProperty speedProperty;
 	
+	private HashMap<String, Observable> statistics = new HashMap<String, Observable>();
+	
     public Creature(World world, double x, double y, double lookingAt) {
     	super(world, x, y, world.getConfig().getDefaultRadius(), lookingAt);
     	this.speedProperty = new SimpleDoubleProperty(world.getConfig().getDefaultSpeed());
+    	this.statistics.put("ID", new SimpleIntegerProperty(getId()));
+    }
+    
+    public HashMap<String, Observable> getStatistics() {
+    	return statistics;
     }
     
     public void step() {

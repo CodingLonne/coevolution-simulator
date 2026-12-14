@@ -68,6 +68,11 @@
 					<feature hidden="true" name="NoFoodInPonds"/>
 				</and>
 			</and>
+			<or name="Infographics">
+				<feature name="List"/>
+				<feature name="Graph"/>
+				<feature name="Histogram"/>
+			</or>
 		</and>
 	</struct>
 	<constraints>
@@ -216,5 +221,9 @@
 		<feature name="WaterPond"/>
 		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
+		<feature name="DisengageHuntGene"/>
+		<feature name="List"/>
+		<feature name="Graph"/>
+		<feature name="Histogram"/>
 	</featureOrder>
 </featureModel>
