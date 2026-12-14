@@ -30,7 +30,9 @@
 					<feature name="FoodRequirementReproduction"/>
 					<or name="FoodDistributionMethods">
 						<feature name="Expiration"/>
-						<feature name="MorningRespawn"/>
+						<and name="MorningRespawn">
+							<feature name="FoodAllAtOnce"/>
+						</and>
 					</or>
 					<feature name="FoodFromPrey"/>
 				</and>
@@ -56,6 +58,16 @@
 				<feature name="EnumGenes"/>
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
+			<feature name="Infographics"/>
+			<and name="Structures">
+				<and name="Shelters">
+					<feature hidden="true" name="ShelterProtection"/>
+				</and>
+				<and name="WaterPond">
+					<feature name="WaterNeed"/>
+					<feature hidden="true" name="NoFoodInPonds"/>
+				</and>
+			</and>
 			<or name="Infographics">
 				<feature name="List"/>
 				<feature name="Graph"/>
@@ -93,8 +105,8 @@
 		</rule>
 		<rule>
 			<imp>
-				<var>SizeBasedHunting</var>
-				<var>SizeGene</var>
+				<var>Shelters</var>
+				<var>Sleep</var>
 			</imp>
 		</rule>
 		<rule>
@@ -142,6 +154,30 @@
 				<var>DisengageHunt</var>
 			</imp>
 		</rule>
+		<rule>
+			<eq>
+				<var>ShelterProtection</var>
+				<conj>
+					<var>Hunting</var>
+					<var>Shelters</var>
+				</conj>
+			</eq>
+		</rule>
+		<rule>
+			<imp>
+				<var>WaterNeed</var>
+				<var>Sleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<var>NoFoodInPonds</var>
+				<conj>
+					<var>Food</var>
+					<var>WaterPond</var>
+				</conj>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -167,6 +203,8 @@
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
+		<feature name="Structures"/>
+		<feature name="Shelters"/>
 		<feature name="HuntingGene"/>
 		<feature name="FoodFromPrey"/>
 		<feature name="SizeBasedHunting"/>
@@ -178,6 +216,11 @@
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="DisengageHunt"/>
+		<feature name="ShelterProtection"/>
+		<feature name="DisengageHuntGene"/>
+		<feature name="WaterPond"/>
+		<feature name="WaterNeed"/>
+		<feature name="NoFoodInPonds"/>
 		<feature name="DisengageHuntGene"/>
 		<feature name="List"/>
 		<feature name="Graph"/>

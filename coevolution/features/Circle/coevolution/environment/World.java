@@ -43,6 +43,11 @@ public class World {
     	return distanceFromCenter < getRadius();
     }
     
+    public boolean isInWorld(double coordX, double coordY) {
+    	double distanceFromCenter = Math.sqrt(coordX*coordX + coordY*coordY);
+    	return distanceFromCenter < getRadius();
+    }
+    
     // get direction to closest edge
     public double getDirectionToEdge(Entity entity) {
     	// direction from entity to edge is same as direction from center to entity for circle shape.

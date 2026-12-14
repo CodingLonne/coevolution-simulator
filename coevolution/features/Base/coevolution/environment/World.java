@@ -59,6 +59,10 @@ public class World {
 	public boolean isInWorld(Entity entity) {
     	throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
     }
+	
+	public boolean isInWorld(double coordX, double coordY) {
+		throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
+	}
     
     public double getDirectionToEdge(Entity entity) {
     	throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");

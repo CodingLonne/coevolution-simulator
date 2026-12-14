@@ -3,8 +3,8 @@
 	<feature automatic="selected" name="coevolution"/>
 	<feature automatic="selected" name="Base"/>
 	<feature automatic="selected" name="WorldShape"/>
-	<feature manual="selected" name="Circle"/>
-	<feature automatic="unselected" name="Square"/>
+	<feature automatic="unselected" name="Circle"/>
+	<feature manual="selected" name="Square"/>
 	<feature automatic="selected" name="Reproduction"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
@@ -17,6 +17,7 @@
 	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
 	<feature name="MorningRespawn"/>
+	<feature name="FoodAllAtOnce"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
@@ -27,7 +28,7 @@
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature automatic="selected" manual="selected" name="SizeGene"/>
+	<feature manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>

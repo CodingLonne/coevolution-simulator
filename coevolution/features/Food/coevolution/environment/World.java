@@ -14,8 +14,12 @@ public class World {
 
     public ObservableList<Food> getFoods() { return foods; }
 
+    public double[] getRandomFoodPosition() {
+        return getRandomPosition();
+    }
+
     public void spawnFood() {
-        double[] p = getRandomPosition();
+        double[] p = getRandomFoodPosition();
         foods.add(new Food(this, p[0], p[1], getConfig().getFoodEnergyValue()));
     }
 

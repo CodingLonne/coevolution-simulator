@@ -7,8 +7,12 @@ public class Creature {
 	private BooleanProperty huntingProperty;
 	private void activateGenes(Genome genome) {
 		original(genome);
-		this.huntingProperty = new SimpleBooleanProperty(genome.getHunting());
-		this.statistics.put("Hunting", huntingProperty);
+		if (this.huntingProperty == null) {
+			this.huntingProperty = new SimpleBooleanProperty(genome.getHunting());
+		} else {
+			this.huntingProperty.set(genome.getHunting());
+      this.statistics.put("Hunting", huntingProperty);
+		}
 	}
 	
 	private boolean canHunt(Creature other) {
