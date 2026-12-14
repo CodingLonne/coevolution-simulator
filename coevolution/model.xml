@@ -206,6 +206,24 @@
 				<var>NightSleep</var>
 			</imp>
 		</rule>
+		<rule>
+			<eq>
+				<conj>
+					<var>WaterPond</var>
+					<var>Food</var>
+				</conj>
+				<var>NoFoodInPonds</var>
+			</eq>
+		</rule>
+		<rule>
+			<eq>
+				<conj>
+					<var>Shelters</var>
+					<var>Hunting</var>
+				</conj>
+				<var>ShelterProtection</var>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
