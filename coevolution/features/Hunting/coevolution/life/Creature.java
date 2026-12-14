@@ -31,5 +31,6 @@ public class Creature {
     private void eatPrey(Creature prey) {
     	setEnergy(getEnergy() + getWorld().getConfig().getMinPreyEnergyValue() + prey.getEnergy());
     	prey.die();
+    	getResources().increasePreyEaten(1);
     }
 }

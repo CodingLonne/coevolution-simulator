@@ -9,20 +9,9 @@ import java.util.List;
 import java.lang.Math;
 
 public class Creature {
-	private int foodEatenToday = 0;
-	
-
 	public void step() {
 		eatTouchingFood();
 		original();
-	}
-	
-	private boolean hasNecesities() {
-		return original() && getWorld().getConfig().getFoodRequiredForSurvival() <= foodEatenToday;
-	}
-	
-	private void consumeNecesities() {
-		foodEatenToday -= getWorld().getConfig().getFoodRequiredForSurvival();
 	}
 
 	// eat every piece of food this creature is currently overlapping
@@ -42,14 +31,14 @@ public class Creature {
 	public void eat(Food food) {
 		setEnergy(getEnergy() + food.getEnergy());
 		getWorld().removeFood(food);
-		foodEatenToday += 1;
+		getResources().increaseFood(1);
 	}
 	
 	public int getFoodEatenToday() {
-		return foodEatenToday;
+		return getResources().getFood();
 	}
 	
 	public void setFoodEatenToday(int foodEaten) {
-		this.foodEatenToday = foodEaten;
+		getResources().setFood(foodEaten);
 	}
 }
