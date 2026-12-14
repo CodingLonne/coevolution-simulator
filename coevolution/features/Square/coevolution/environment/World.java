@@ -58,6 +58,12 @@ public class World {
     	boolean yOk = Math.abs(entity.getY()) <= this.getHalfSize();
     	return xOk && yOk;
     }
+    
+    public boolean isInWorld(double coordX, double coordY) {
+    	boolean xOk = Math.abs(coordX) <= this.getHalfSize();
+    	boolean yOk = Math.abs(coordY) <= this.getHalfSize();
+    	return xOk && yOk;
+    }
 
     // used by Food
     public double[] getRandomPosition() {

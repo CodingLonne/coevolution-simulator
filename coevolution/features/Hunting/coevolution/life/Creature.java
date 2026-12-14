@@ -4,6 +4,10 @@ import java.util.List;
 
 public class Creature {
     private boolean canHunt(Creature other) {
+    	return other.isHuntable();
+    }
+    
+    public boolean isHuntable() {
     	return true;
     }
     

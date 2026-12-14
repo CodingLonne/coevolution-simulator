@@ -20,7 +20,8 @@
 	<feature manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-	<feature automatic="unselected" name="MorningRespawn"/>
+	<feature name="MorningRespawn"/>
+	<feature name="FoodAllAtOnce"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
@@ -37,7 +38,10 @@
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature name="EnumGenes"/>
+	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Infographics"/>
+	<feature automatic="selected" name="Infographics"/>
+	<feature manual="selected" name="List"/>
+	<feature manual="selected" name="Graph"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>
