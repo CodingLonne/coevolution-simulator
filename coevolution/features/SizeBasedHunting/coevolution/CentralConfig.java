@@ -6,7 +6,7 @@ import javafx.beans.property.SimpleDoubleProperty;
 public class CentralConfig {
 	private DoubleProperty maxPreySizeProperty;
 	public CentralConfig() {
-	    this.maxPreySizeProperty = new SimpleDoubleProperty(0.9);
+	    this.maxPreySizeProperty = new SimpleDoubleProperty(0.8);
 	}
 
 	public double getMaxPreySize() {
