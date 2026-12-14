@@ -9,8 +9,8 @@
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
 	<feature automatic="selected" name="BirthTime"/>
-	<feature automatic="unselected" name="BirthBeforeSleep"/>
-	<feature manual="selected" name="BirthAtWakeUpContinueSleep"/>
+	<feature manual="selected" name="BirthBeforeSleep"/>
+	<feature automatic="unselected" name="BirthAtWakeUpContinueSleep"/>
 	<feature automatic="unselected" name="BirthRightAway"/>
 	<feature automatic="selected" name="ShortTermMemory"/>
 	<feature automatic="selected" name="ShortTermMemorySleep"/>

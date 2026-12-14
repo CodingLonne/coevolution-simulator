@@ -193,6 +193,14 @@
 				<var>ShelterProtection</var>
 			</eq>
 		</rule>
+		<rule>
+			<imp>
+				<var>BirthRightAway</var>
+				<not>
+					<var>Hunting</var>
+				</not>
+			</imp>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
