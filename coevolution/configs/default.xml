@@ -3,8 +3,8 @@
 	<feature automatic="selected" name="coevolution"/>
 	<feature automatic="selected" name="Base"/>
 	<feature automatic="selected" name="WorldShape"/>
-	<feature automatic="unselected" name="Circle"/>
-	<feature manual="selected" name="Square"/>
+	<feature manual="selected" name="Circle"/>
+	<feature automatic="unselected" name="Square"/>
 	<feature automatic="selected" name="Reproduction"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
@@ -20,34 +20,34 @@
 	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-	<feature name="MorningRespawn"/>
-	<feature name="FoodAllAtOnce"/>
+	<feature automatic="unselected" name="MorningRespawn"/>
+	<feature automatic="unselected" name="FoodAllAtOnce"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
+	<feature automatic="selected" manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
 	<feature automatic="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
-	<feature name="HuntingGene"/>
+	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature name="EnumGenes"/>
+	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Structures"/>
-	<feature name="Shelters"/>
+	<feature automatic="selected" manual="selected" name="Structures"/>
+	<feature manual="selected" name="Shelters"/>
 	<feature name="ShelterProtection"/>
-	<feature name="WaterPond"/>
-	<feature name="WaterNeed"/>
+	<feature automatic="selected" manual="selected" name="WaterPond"/>
+	<feature manual="selected" name="WaterNeed"/>
 	<feature name="NoFoodInPonds"/>
-	<feature name="Infographics"/>
-	<feature name="List"/>
-	<feature name="Graph"/>
-	<feature name="Histogram"/>
+	<feature automatic="selected" manual="selected" name="Infographics"/>
+	<feature manual="selected" name="List"/>
+	<feature manual="selected" name="Graph"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>
