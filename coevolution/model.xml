@@ -74,7 +74,6 @@
 				<feature name="EnumGenes"/>
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
-			<feature name="Infographics"/>
 			<and name="Structures">
 				<and name="Shelters">
 					<feature hidden="true" name="ShelterProtection"/>
@@ -183,13 +182,14 @@
 					<var>BirthBeforeSleep</var>
 					<var>BirthAtWakeUp</var>
 				</disj>
-			<eq>
-				<var>ShelterProtection</var>
-				<conj>
-					<var>Hunting</var>
-					<var>Shelters</var>
-				</conj>
-			</eq>
+				<eq>
+					<var>ShelterProtection</var>
+					<conj>
+						<var>Hunting</var>
+						<var>Shelters</var>
+					</conj>
+				</eq>
+			</imp>
 		</rule>
 		<rule>
 			<imp>
