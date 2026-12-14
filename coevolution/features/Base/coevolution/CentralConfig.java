@@ -11,7 +11,7 @@ public class CentralConfig {
 	private DoubleProperty defaultSpeedProperty;
 	
 	public CentralConfig() {
-		this.fpsProperty = new SimpleIntegerProperty(180);
+		this.fpsProperty = new SimpleIntegerProperty(100);
 		this.defaultRadiusProperty = new SimpleDoubleProperty(15);
 		this.defaultSpeedProperty = new SimpleDoubleProperty(1.4);
 	}

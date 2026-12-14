@@ -12,9 +12,9 @@
 	<feature automatic="unselected" name="BirthBeforeSleep"/>
 	<feature manual="selected" name="BirthAtWakeUpContinueSleep"/>
 	<feature automatic="unselected" name="BirthRightAway"/>
-	<feature name="ShortTermMemory"/>
-	<feature name="ShortTermMemorySleep"/>
-	<feature name="Ignoring"/>
+	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
+	<feature automatic="selected" manual="selected" name="ShortTermMemorySleep"/>
+	<feature automatic="selected" manual="selected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
@@ -22,32 +22,32 @@
 	<feature name="Expiration"/>
 	<feature automatic="selected" name="MorningRespawn"/>
 	<feature manual="selected" name="FoodAllAtOnce"/>
-	<feature name="FoodFromPrey"/>
-	<feature name="Hunting"/>
-	<feature name="SizeBasedHunting"/>
-	<feature name="DisengageHunt"/>
+	<feature automatic="selected" manual="selected" name="FoodFromPrey"/>
+	<feature automatic="selected" manual="selected" name="Hunting"/>
+	<feature manual="selected" name="SizeBasedHunting"/>
+	<feature automatic="selected" manual="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
-	<feature automatic="unselected" name="NightSleep"/>
-	<feature automatic="selected" name="Genetics"/>
+	<feature automatic="unselected" name="Naps"/>
+	<feature automatic="selected" manual="selected" name="NightSleep"/>
+	<feature automatic="selected" manual="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature automatic="selected" name="SizeGene"/>
+	<feature automatic="selected" manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
-	<feature automatic="selected" name="ContinuousGenes"/>
+	<feature automatic="selected" manual="selected" name="ContinuousGenes"/>
 	<feature manual="selected" name="BasicMutation"/>
 	<feature automatic="unselected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" name="EnumGenes"/>
+	<feature automatic="selected" manual="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Structures"/>
-	<feature name="Shelters"/>
-	<feature name="ShelterProtection"/>
-	<feature name="WaterPond"/>
-	<feature name="WaterNeed"/>
-	<feature name="NoFoodInPonds"/>
-	<feature name="Infographics"/>
-	<feature name="List"/>
-	<feature name="Graph"/>
-	<feature name="Histogram"/>
+	<feature automatic="selected" manual="selected" name="Structures"/>
+	<feature manual="selected" name="Shelters"/>
+	<feature automatic="selected" name="ShelterProtection"/>
+	<feature automatic="selected" manual="selected" name="WaterPond"/>
+	<feature manual="selected" name="WaterNeed"/>
+	<feature automatic="selected" name="NoFoodInPonds"/>
+	<feature automatic="selected" manual="selected" name="Infographics"/>
+	<feature manual="selected" name="List"/>
+	<feature manual="selected" name="Graph"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>
