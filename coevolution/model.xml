@@ -201,6 +201,12 @@
 				</not>
 			</imp>
 		</rule>
+		<rule>
+			<imp>
+				<var>FoodAllAtOnce</var>
+				<var>NightSleep</var>
+			</imp>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
