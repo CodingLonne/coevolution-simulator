@@ -20,25 +20,15 @@
 	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-<<<<<<< HEAD
-	<feature automatic="selected" name="MorningRespawn"/>
-	<feature manual="selected" name="FoodAllAtOnce"/>
-=======
 	<feature automatic="unselected" name="MorningRespawn"/>
 	<feature automatic="unselected" name="FoodAllAtOnce"/>
->>>>>>> 56a7d9592ff4837503a35bfcfb2efb5d6fc60d4b
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-<<<<<<< HEAD
-	<feature automatic="unselected" name="Naps"/>
-	<feature manual="selected" name="NightSleep"/>
-=======
 	<feature automatic="selected" manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
->>>>>>> 56a7d9592ff4837503a35bfcfb2efb5d6fc60d4b
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
 	<feature automatic="selected" name="SizeGene"/>
@@ -52,10 +42,10 @@
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>
 	<feature manual="selected" name="Shelters"/>
-	<feature name="ShelterProtection"/>
+	<feature automatic="selected" name="ShelterProtection"/>
 	<feature automatic="selected" manual="selected" name="WaterPond"/>
 	<feature manual="selected" name="WaterNeed"/>
-	<feature name="NoFoodInPonds"/>
+	<feature automatic="selected" name="NoFoodInPonds"/>
 	<feature automatic="selected" manual="selected" name="Infographics"/>
 	<feature manual="selected" name="List"/>
 	<feature manual="selected" name="Graph"/>
