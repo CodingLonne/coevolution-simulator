@@ -25,7 +25,7 @@
 				<alt mandatory="true" name="BirthTime">
 					<graphics key="collapsed" value="false"/>
 					<feature name="BirthBeforeSleep"/>
-					<feature name="BirthAtWakeUp"/>
+					<feature name="BirthAtWakeUpContinueSleep"/>
 					<feature name="BirthRightAway"/>
 				</alt>
 			</and>
@@ -38,13 +38,11 @@
 				<graphics key="collapsed" value="false"/>
 				<and name="Food">
 					<graphics key="collapsed" value="false"/>
-					<feature name="FoodRequirementReproduction"/>
+					<feature mandatory="true" name="FoodRequirementReproduction"/>
 					<or name="FoodDistributionMethods">
 						<graphics key="collapsed" value="false"/>
 						<feature name="Expiration"/>
-						<and name="MorningRespawn">
-							<feature name="FoodAllAtOnce"/>
-						</and>
+						<feature name="MorningRespawn"/>
 					</or>
 					<feature name="FoodFromPrey"/>
 				</and>
@@ -110,14 +108,6 @@
 			<imp>
 				<var>SizeBasedHunting</var>
 				<var>SizeGene</var>
-				<var>FoodRequirementReproduction</var>
-				<var>Reproduction</var>
-			</imp>
-		</rule>
-		<rule>
-			<imp>
-				<var>Shelters</var>
-				<var>Sleep</var>
 			</imp>
 		</rule>
 		<rule>
@@ -130,13 +120,13 @@
 			</imp>
 		</rule>
 		<rule>
-			<imp>
+			<eq>
 				<conj>
 					<var>Food</var>
 					<var>Hunting</var>
 				</conj>
 				<var>FoodFromPrey</var>
-			</imp>
+			</eq>
 		</rule>
 		<rule>
 			<eq>
@@ -145,13 +135,13 @@
 			</eq>
 		</rule>
 		<rule>
-			<imp>
+			<eq>
 				<conj>
 					<var>ShortTermMemory</var>
 					<var>Sleep</var>
 				</conj>
 				<var>ShortTermMemorySleep</var>
-			</imp>
+			</eq>
 		</rule>
 		<rule>
 			<imp>
@@ -202,13 +192,12 @@
 				<var>MorningRespawn</var>
 				<var>NightSleep</var>
 			</imp>
-			<eq>
-				<var>NoFoodInPonds</var>
-				<conj>
-					<var>Food</var>
-					<var>WaterPond</var>
-				</conj>
-			</eq>
+		</rule>
+		<rule>
+			<imp>
+				<var>BirthBeforeSleep</var>
+				<var>Sleep</var>
+			</imp>
 		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
@@ -235,8 +224,6 @@
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
-		<feature name="Structures"/>
-		<feature name="Shelters"/>
 		<feature name="HuntingGene"/>
 		<feature name="FoodFromPrey"/>
 		<feature name="SizeBasedHunting"/>
@@ -252,15 +239,6 @@
 		<feature name="BirthBeforeSleep"/>
 		<feature name="BirthRightAway"/>
 		<feature name="DisengageHuntGene"/>
-		<feature name="BirthAtWakeUp"/>
-		<feature name="ShelterProtection"/>
-		<feature name="DisengageHuntGene"/>
-		<feature name="WaterPond"/>
-		<feature name="WaterNeed"/>
-		<feature name="NoFoodInPonds"/>
-		<feature name="DisengageHuntGene"/>
-		<feature name="List"/>
-		<feature name="Graph"/>
-		<feature name="Histogram"/>
+		<feature name="BirthAtWakeUpContinueSleep"/>
 	</featureOrder>
 </featureModel>

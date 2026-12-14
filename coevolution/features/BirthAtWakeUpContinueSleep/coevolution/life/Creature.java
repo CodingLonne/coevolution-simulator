@@ -3,6 +3,8 @@ package coevolution.life;
 public class Creature {
 	public void wakeUp() {
 		birthPotentialChildren();
-		original();
+		if (getEnergy() >= getWorld().getConfig().getFullEnergy()) {
+    		original();
+    	}
 	}
 }

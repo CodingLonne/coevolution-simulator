@@ -9,25 +9,24 @@
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
 	<feature automatic="selected" name="BirthTime"/>
-	<feature manual="selected" name="BirthBeforeSleep"/>
-	<feature automatic="unselected" name="BirthAtWakeUp"/>
+	<feature automatic="unselected" name="BirthBeforeSleep"/>
+	<feature manual="selected" name="BirthAtWakeUpContinueSleep"/>
 	<feature automatic="unselected" name="BirthRightAway"/>
 	<feature automatic="selected" name="ShortTermMemory"/>
 	<feature automatic="selected" name="ShortTermMemorySleep"/>
 	<feature automatic="selected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
-	<feature manual="selected" name="FoodRequirementReproduction"/>
+	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-	<feature name="MorningRespawn"/>
-	<feature name="FoodAllAtOnce"/>
+	<feature automatic="unselected" name="MorningRespawn"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
+	<feature automatic="selected" manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
@@ -38,10 +37,10 @@
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" name="EnumGenes"/>
+	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature automatic="selected" name="Infographics"/>
-	<feature manual="selected" name="List"/>
-	<feature manual="selected" name="Graph"/>
-	<feature manual="selected" name="Histogram"/>
+	<feature name="Infographics"/>
+	<feature name="List"/>
+	<feature name="Graph"/>
+	<feature name="Histogram"/>
 </configuration>
