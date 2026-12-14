@@ -25,7 +25,7 @@
 	<feature manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
-	<feature name="HuntingGene"/>
+	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="SpeedGene"/>
 	<feature automatic="selected" manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
@@ -33,7 +33,10 @@
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature name="EnumGenes"/>
+	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
-	<feature name="Infographics"/>
+	<feature automatic="selected" name="Infographics"/>
+	<feature manual="selected" name="List"/>
+	<feature manual="selected" name="Graph"/>
+	<feature manual="selected" name="Histogram"/>
 </configuration>
