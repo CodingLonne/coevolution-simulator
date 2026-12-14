@@ -20,13 +20,14 @@
 	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-	<feature automatic="unselected" name="MorningRespawn"/>
+	<feature name="MorningRespawn"/>
+	<feature name="FoodAllAtOnce"/>
 	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature automatic="selected" manual="selected" name="Naps"/>
+	<feature manual="selected" name="Naps"/>
 	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
@@ -39,6 +40,12 @@
 	<feature manual="selected" name="NormalDistributionMutation"/>
 	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
+	<feature name="Structures"/>
+	<feature name="Shelters"/>
+	<feature name="ShelterProtection"/>
+	<feature name="WaterPond"/>
+	<feature name="WaterNeed"/>
+	<feature name="NoFoodInPonds"/>
 	<feature name="Infographics"/>
 	<feature name="List"/>
 	<feature name="Graph"/>
