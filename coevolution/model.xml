@@ -218,7 +218,9 @@
 		<feature name="Reproduction"/>
 		<feature name="AsexualReproduction"/>
 		<feature name="SexualReproduction"/>
+		<feature name="Food"/>
 		<feature name="Hunting"/>
+		<feature name="WaterNeed"/>
 		<feature name="Genetics"/>
 		<feature name="ContinuousGenes"/>
 		<feature name="BasicMutation"/>
@@ -229,7 +231,6 @@
 		<feature name="WorldShape"/>
 		<feature name="Circle"/>
 		<feature name="Square"/>
-		<feature name="Food"/>
 		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Infographics"/>
@@ -250,7 +251,6 @@
 		<feature name="BirthRightAway"/>
 		<feature name="DisengageHuntGene"/>
 		<feature name="Histogram"/>
-		<feature name="WaterNeed"/>
 		<feature name="List"/>
 		<feature name="WaterPond"/>
 		<feature name="Graph"/>
