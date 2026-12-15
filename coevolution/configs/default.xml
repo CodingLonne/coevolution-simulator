@@ -11,6 +11,7 @@
 	<feature automatic="selected" name="BirthTime"/>
 	<feature automatic="unselected" name="BirthBeforeSleep"/>
 	<feature manual="selected" name="BirthAtWakeUpContinueSleep"/>
+	<feature automatic="unselected" name="BirthAtWakeUpResetEnergy"/>
 	<feature automatic="unselected" name="BirthRightAway"/>
 	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
 	<feature automatic="selected" manual="selected" name="ShortTermMemorySleep"/>

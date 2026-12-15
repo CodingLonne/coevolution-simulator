@@ -26,19 +26,20 @@
 					<graphics key="collapsed" value="false"/>
 					<feature name="BirthBeforeSleep"/>
 					<feature name="BirthAtWakeUpContinueSleep"/>
+					<feature name="BirthAtWakeUpResetEnergy"/>
 					<feature name="BirthRightAway"/>
 				</alt>
 			</and>
 			<and name="ShortTermMemory">
 				<graphics key="collapsed" value="false"/>
-				<feature name="ShortTermMemorySleep"/>
+				<feature hidden="true" name="ShortTermMemorySleep"/>
 				<feature name="Ignoring"/>
 			</and>
 			<and mandatory="true" name="Energy">
 				<graphics key="collapsed" value="false"/>
 				<and name="Food">
 					<graphics key="collapsed" value="false"/>
-					<feature mandatory="true" name="FoodRequirementReproduction"/>
+					<feature hidden="true" mandatory="true" name="FoodRequirementReproduction"/>
 					<or name="FoodDistributionMethods">
 						<graphics key="collapsed" value="false"/>
 						<feature name="Expiration"/>
@@ -204,6 +205,12 @@
 		<rule>
 			<imp>
 				<var>FoodAllAtOnce</var>
+				<var>NightSleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>BirthAtWakeUpResetEnergy</var>
 				<var>NightSleep</var>
 			</imp>
 		</rule>
