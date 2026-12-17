@@ -7,51 +7,51 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
 	// radius of a shelter
-	private DoubleProperty defaultShelterRadiusProperty;
+	private DoubleProperty defaultShelterRadius;
 	// how many creatures fit in one shelter
-	private IntegerProperty shelterCapacityProperty;
+	private IntegerProperty shelterCapacity;
 	// how many shelters are placed in the world at startup
-	private IntegerProperty shelterCountProperty;
+	private IntegerProperty shelterCount;
 	
 	public CentralConfig() {
-		this.defaultShelterRadiusProperty = new SimpleDoubleProperty(25);
-		this.shelterCapacityProperty = new SimpleIntegerProperty(2);
-		this.shelterCountProperty = new SimpleIntegerProperty(3);
+		this.defaultShelterRadius = new SimpleDoubleProperty(25);
+		this.shelterCapacity = new SimpleIntegerProperty(2);
+		this.shelterCount = new SimpleIntegerProperty(3);
 	}
 	
 	public double getDefaultShelterRadius() {
-		return defaultShelterRadiusProperty.get();
+		return defaultShelterRadius.get();
 	}
 	
 	public void setDefaultShelterRadius(double defaultRadius) {
-		defaultShelterRadiusProperty.set(defaultRadius);
+		this.defaultShelterRadius.set(defaultRadius);
 	}
 
 	public DoubleProperty defaultShelterRadiusProperty() {
-		return defaultShelterRadiusProperty;
+		return defaultShelterRadius;
 	}
 	
 	public int getShelterCapacity() {
-		return shelterCapacityProperty.get();
+		return shelterCapacity.get();
 	}
 	
-	public void setShelterCapacity(int capacity) {
-		shelterCapacityProperty.set(capacity);
+	public void setShelterCapacity(int shelterCapacity) {
+		this.shelterCapacity.set(shelterCapacity);
 	}
 	
 	public IntegerProperty shelterCapacityProperty() {
-		return shelterCapacityProperty;
+		return shelterCapacity;
 	}
 	
 	public int getShelterCount() {
-		return shelterCountProperty.get();
+		return shelterCount.get();
 	}
 	
-	public void setShelterCount(int count) {
-		shelterCountProperty.set(count);
+	public void setShelterCount(int shelterCount) {
+		this.shelterCount.set(shelterCount);
 	}
 	
 	public IntegerProperty shelterCountProperty() {
-		return shelterCountProperty;
+		return shelterCount;
 	}
 }

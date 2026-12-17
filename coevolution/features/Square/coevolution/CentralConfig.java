@@ -1,12 +1,21 @@
 package coevolution;
 
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
     // for the square this is half the side length (same scale as the circle's radius)
-    private SimpleDoubleProperty worldSizeProperty = new SimpleDoubleProperty(500);
+    private DoubleProperty worldSize = new SimpleDoubleProperty(500);
 
-    public double getWorldSize() { return worldSizeProperty.get(); }
-    public void setWorldSize(double s) { worldSizeProperty.set(s); }
-    public SimpleDoubleProperty worldSizeProperty() { return worldSizeProperty; }
+    public double getWorldSize() {
+    	return worldSize.get(); 
+    }
+    
+    public void setWorldSize(double worldSize) { 
+    	this.worldSize.set(worldSize); 
+    }
+    
+    public SimpleDoubleProperty worldSizeProperty() { 
+    	return worldSize; 
+    }
 }

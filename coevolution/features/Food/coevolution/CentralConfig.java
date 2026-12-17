@@ -4,77 +4,77 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-    private IntegerProperty foodEnergyValueProperty;
-    private IntegerProperty foodRequiredForSurvivalProperty;
-    private DoubleProperty foodSpawnChancePerTickProperty;
-    private IntegerProperty maxFoodSpawnedProperty;
-    private DoubleProperty defaultFoodRadiusProperty;
+    private IntegerProperty foodEnergyValue;
+    private IntegerProperty foodRequiredForSurvival;
+    private DoubleProperty foodSpawnChancePerTick;
+    private IntegerProperty maxFoodSpawned;
+    private DoubleProperty defaultFoodRadius;
 
     public CentralConfig() {
-        this.foodEnergyValueProperty = new SimpleIntegerProperty(100);
-        this.foodRequiredForSurvivalProperty = new SimpleIntegerProperty(1);
-        this.foodSpawnChancePerTickProperty = new SimpleDoubleProperty(0.03);
-        this.maxFoodSpawnedProperty = new SimpleIntegerProperty(50);
-        this.defaultFoodRadiusProperty = new SimpleDoubleProperty(4);
+        this.foodEnergyValue = new SimpleIntegerProperty(100);
+        this.foodRequiredForSurvival = new SimpleIntegerProperty(1);
+        this.foodSpawnChancePerTick = new SimpleDoubleProperty(0.03);
+        this.maxFoodSpawned = new SimpleIntegerProperty(50);
+        this.defaultFoodRadius = new SimpleDoubleProperty(4);
     }
 
     public int getFoodEnergyValue() {
-        return foodEnergyValueProperty.get();
+        return foodEnergyValue.get();
     }
 
     public void setFoodEnergyValue(int foodEnergyValue) {
-        foodEnergyValueProperty.set(foodEnergyValue);
+        this.foodEnergyValue.set(foodEnergyValue);
     }
 
     public IntegerProperty foodEnergyValueProperty() {
-        return foodEnergyValueProperty;
+        return foodEnergyValue;
     }
     
     public int getFoodRequiredForSurvival() {
-        return foodRequiredForSurvivalProperty.get();
+        return foodRequiredForSurvival.get();
     }
 
     public void setFoodRequiredForSurvival(int foodRequiredForSurvival) {
-        foodRequiredForSurvivalProperty.set(foodRequiredForSurvival);
+        this.foodRequiredForSurvival.set(foodRequiredForSurvival);
     }
 
     public IntegerProperty foodRequiredForSurvivalProperty() {
-        return foodRequiredForSurvivalProperty;
+        return foodRequiredForSurvival;
     }
 
     public double getFoodSpawnChancePerTick() {
-        return foodSpawnChancePerTickProperty.get();
+        return foodSpawnChancePerTick.get();
     }
 
     public void setFoodSpawnChancePerTick(double foodSpawnChancePerTick) {
-        foodSpawnChancePerTickProperty.set(foodSpawnChancePerTick);
+        this.foodSpawnChancePerTick.set(foodSpawnChancePerTick);
     }
 
     public DoubleProperty foodSpawnChancePerTickProperty() {
-        return foodSpawnChancePerTickProperty;
+        return foodSpawnChancePerTick;
     }
 
     public int getMaxFoodSpawned() {
-        return maxFoodSpawnedProperty.get();
+        return maxFoodSpawned.get();
     }
 
     public void setMaxFoodSpawned(int maxFoodSpawned) {
-        maxFoodSpawnedProperty.set(maxFoodSpawned);
+        this.maxFoodSpawned.set(maxFoodSpawned);
     }
 
     public IntegerProperty maxFoodSpawnedProperty() {
-        return maxFoodSpawnedProperty;
+        return maxFoodSpawned;
     }
     
 	public double getDefaultFoodRadius() {
-		return defaultFoodRadiusProperty.get();
+		return defaultFoodRadius.get();
 	}
 
 	public void setDefaultFoodRadius(double defaultFoodRadius) {
-		defaultFoodRadiusProperty.set(defaultFoodRadius);
+		this.defaultFoodRadius.set(defaultFoodRadius);
 	}
 
 	public DoubleProperty defaultFoodRadiusProperty() {
-		return defaultFoodRadiusProperty;
+		return defaultFoodRadius;
 	}
 }

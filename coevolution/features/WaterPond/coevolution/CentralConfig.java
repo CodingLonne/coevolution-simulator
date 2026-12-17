@@ -7,36 +7,36 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
 	// how many ponds are placed in the world at startup
-	private IntegerProperty waterPondCountProperty;
+	private IntegerProperty waterPondCount;
 	// radius of a pond
-	private DoubleProperty waterPondRadiusProperty;
+	private DoubleProperty waterPondRadius;
 	
 	public CentralConfig() {
-		this.waterPondCountProperty = new SimpleIntegerProperty(2);
-		this.waterPondRadiusProperty = new SimpleDoubleProperty(80);
+		this.waterPondCount = new SimpleIntegerProperty(2);
+		this.waterPondRadius = new SimpleDoubleProperty(80);
 	}
 	
 	public int getWaterPondCount() {
-		return waterPondCountProperty.get();
+		return waterPondCount.get();
 	}
 	
-	public void setWaterPondCount(int count) {
-		waterPondCountProperty.set(count);
+	public void setWaterPondCount(int waterPondCount) {
+		this.waterPondCount.set(waterPondCount);
 	}
 	
 	public IntegerProperty waterPondCountProperty() {
-		return waterPondCountProperty;
+		return waterPondCount;
 	}
 	
 	public double getWaterPondRadius() {
-		return waterPondRadiusProperty.get();
+		return waterPondRadius.get();
 	}
 	
-	public void setWaterPondRadius(double radius) {
-		waterPondRadiusProperty.set(radius);
+	public void setWaterPondRadius(double waterPondRadius) {
+		this.waterPondRadius.set(waterPondRadius);
 	}
 	
 	public DoubleProperty waterPondRadiusProperty() {
-		return waterPondRadiusProperty;
+		return waterPondRadius;
 	}
 }

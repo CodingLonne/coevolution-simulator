@@ -4,20 +4,20 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-	private IntegerProperty minPreyFoodValueProperty;
+	private IntegerProperty minPreyFoodValue;
 	public CentralConfig() {
-	    this.minPreyFoodValueProperty = new SimpleIntegerProperty(1);
+	    this.minPreyFoodValue = new SimpleIntegerProperty(1);
 	}
 
 	public int getMinPreyFoodValue() {
-	    return minPreyFoodValueProperty.get();
+	    return minPreyFoodValue.get();
 	}
 
 	public void setMinPreyFoodValue(int minPreyFoodValue) {
-	    minPreyFoodValueProperty.set(minPreyFoodValue);
+	    this.minPreyFoodValue.set(minPreyFoodValue);
 	}
 
 	public IntegerProperty minPreyFoodValueProperty() {
-	    return minPreyFoodValueProperty;
+	    return minPreyFoodValue;
 	}
 }

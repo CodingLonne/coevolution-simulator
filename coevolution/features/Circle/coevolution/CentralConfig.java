@@ -1,21 +1,21 @@
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
-    private SimpleDoubleProperty worldSizeProperty;
+    private SimpleDoubleProperty worldSize;
 
     public CentralConfig() {
-        this.worldSizeProperty = new SimpleDoubleProperty(500);
+        this.worldSize = new SimpleDoubleProperty(500);
     }
 
     public double getWorldSize() {
-        return worldSizeProperty.get();
+        return worldSize.get();
     }
 
     public void setWorldSize(double worldSize) {
-        worldSizeProperty.set(worldSize);
+        this.worldSize.set(worldSize);
     }
 
     public SimpleDoubleProperty worldSizeProperty() {
-        return worldSizeProperty;
+        return worldSize;
     }
 }

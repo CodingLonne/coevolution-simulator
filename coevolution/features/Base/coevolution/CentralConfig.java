@@ -6,41 +6,49 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-	private IntegerProperty fpsProperty;
-	private DoubleProperty defaultRadiusProperty;
-	private DoubleProperty defaultSpeedProperty;
+	private IntegerProperty fps;
+	private DoubleProperty defaultRadius;
+	private DoubleProperty defaultSpeed;
 	
 	public CentralConfig() {
-		this.fpsProperty = new SimpleIntegerProperty(100);
-		this.defaultRadiusProperty = new SimpleDoubleProperty(15);
-		this.defaultSpeedProperty = new SimpleDoubleProperty(1.4);
+		this.fps = new SimpleIntegerProperty(100);
+		this.defaultRadius = new SimpleDoubleProperty(15);
+		this.defaultSpeed = new SimpleDoubleProperty(1.4);
 	}
 	
 	public int getFps() {
-		return fpsProperty.get();
+		return fps.get();
+	}
+	
+	public void setFps(int fps) {
+		this.fps.set(fps);
+	}
+	
+	public IntegerProperty fpsProperty() {
+		return fps;
 	}
 
 	public double getDefaultRadius() {
-		return defaultRadiusProperty.get();
+		return defaultRadius.get();
 	}
 
 	public void setDefaultRadius(double defaultRadius) {
-		defaultRadiusProperty.set(defaultRadius);
+		this.defaultRadius.set(defaultRadius);
 	}
 
 	public DoubleProperty defaultRadiusProperty() {
-		return defaultRadiusProperty;
+		return defaultRadius;
 	}
 
 	public double getDefaultSpeed() {
-		return defaultSpeedProperty.get();
+		return defaultSpeed.get();
 	}
 
 	public void setDefaultSpeed(double defaultSpeed) {
-		defaultSpeedProperty.set(defaultSpeed);
+		this.defaultSpeed.set(defaultSpeed);
 	}
 
 	public DoubleProperty defaultSpeedProperty() {
-		return defaultSpeedProperty;
+		return defaultSpeed;
 	}
 }

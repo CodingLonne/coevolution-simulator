@@ -6,20 +6,20 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-    private IntegerProperty maxLitterSizeProperty;
+    private IntegerProperty maxLitterSize;
     public CentralConfig() {
-    	this.maxLitterSizeProperty = new SimpleIntegerProperty(1);
+    	this.maxLitterSize = new SimpleIntegerProperty(1);
     }
     
     public int getMaxLitterSize() {
-    	return maxLitterSizeProperty.get();
+    	return maxLitterSize.get();
     }
     
     public void setMaxLitterSize(int maxLitterSize) {
-    	maxLitterSizeProperty.set(maxLitterSize);
+    	this.maxLitterSize.set(maxLitterSize);
     }
     
     public IntegerProperty maxLitterSizeProperty() {
-    	return maxLitterSizeProperty;
+    	return maxLitterSize;
     }
 }

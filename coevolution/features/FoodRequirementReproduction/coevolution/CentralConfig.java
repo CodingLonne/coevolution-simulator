@@ -4,21 +4,21 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-    private IntegerProperty foodRequiredPerReproductionProperty;
+    private IntegerProperty foodRequiredPerReproduction;
 
     public CentralConfig() {
-        this.foodRequiredPerReproductionProperty = new SimpleIntegerProperty(1);
+        this.foodRequiredPerReproduction = new SimpleIntegerProperty(1);
     }
 
     public int getFoodRequiredPerReproduction() {
-        return foodRequiredPerReproductionProperty.get();
+        return foodRequiredPerReproduction.get();
     }
 
     public void setFoodRequiredPerReproduction(int foodRequiredPerReproduction) {
-        foodRequiredPerReproductionProperty.set(foodRequiredPerReproduction);
+        this.foodRequiredPerReproduction.set(foodRequiredPerReproduction);
     }
 
     public IntegerProperty foodRequiredPerReproductionProperty() {
-        return foodRequiredPerReproductionProperty;
+        return foodRequiredPerReproduction;
     }
 }

@@ -4,35 +4,35 @@ import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
-	private DoubleProperty defaultSenseProperty;
-	private DoubleProperty senseCostPerUnitProperty;
+	private DoubleProperty defaultSense;
+	private DoubleProperty senseCostPerUnit;
 	
 	public CentralConfig() {
-	    this.defaultSenseProperty = new SimpleDoubleProperty(200);
-	    this.senseCostPerUnitProperty = new SimpleDoubleProperty(0.005);
+	    this.defaultSense = new SimpleDoubleProperty(200);
+	    this.senseCostPerUnit = new SimpleDoubleProperty(0.005);
 	}
 
 	public double getDefaultSense() {
-	    return defaultSenseProperty.get();
+	    return defaultSense.get();
 	}
 
 	public void setDefaultSense(double defaultSense) {
-	    defaultSenseProperty.set(defaultSense);
+	    this.defaultSense.set(defaultSense);
 	}
 
 	public DoubleProperty defaultSenseProperty() {
-	    return defaultSenseProperty;
+	    return defaultSense;
 	}
 	
 	public double getSenseCostPerUnit() {
-	    return senseCostPerUnitProperty.get();
+	    return senseCostPerUnit.get();
 	}
 
 	public void setSenseCostPerUnit(double senseCostPerUnit) {
-	    senseCostPerUnitProperty.set(senseCostPerUnit);
+	    this.senseCostPerUnit.set(senseCostPerUnit);
 	}
 
 	public DoubleProperty senseCostPerUnitProperty() {
-	    return senseCostPerUnitProperty;
+	    return senseCostPerUnit;
 	}
 }
