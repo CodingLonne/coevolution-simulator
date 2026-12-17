@@ -1,7 +1,6 @@
 package coevolution.environment;
 
 import coevolution.CentralConfig;
-import coevolution.environment.Entity;
 import coevolution.life.Creature;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;

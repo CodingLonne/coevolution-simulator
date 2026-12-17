@@ -1,6 +1,5 @@
 package coevolution.life.resources;
 
-import coevolution.life.resources.Resources;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 

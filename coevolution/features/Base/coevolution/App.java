@@ -14,9 +14,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
 
 
 public class App extends Application {
@@ -24,16 +22,15 @@ public class App extends Application {
 	private Timeline timeline;
 	private World world;
 	
-	public static HBox makeWorld(World world) {
+	public static BorderPane makeWorld(World world) {
 		// make world view and place it in scrollpane
 		WorldView worldView = new WorldView(world);
 		ZoomableScrollPane scrollPane = new ZoomableScrollPane(worldView);
-		scrollPane.setPrefWidth(500);
-		scrollPane.setPrefHeight(500);
 		scrollPane.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
 		// put worldview-scrollpane, (and info screen) in Hbox
-		HBox hbox = new HBox(scrollPane);
-		return hbox;
+		BorderPane borderPane = new BorderPane();
+		borderPane.setCenter(scrollPane);
+		return borderPane;
 	}
 
 	// ---------------------------------------------------------------
@@ -46,6 +43,7 @@ public class App extends Application {
 		primaryStage.setTitle("Co-evolution Simulator");
 		primaryStage.setScene(scene);
 		primaryStage.show();
+		
 		this.timeline.play();
 		timeline.play();
 	}

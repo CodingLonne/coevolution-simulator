@@ -1,6 +1,5 @@
 package coevolution.life.resources;
 
-import coevolution.life.resources.SimpleResources;
 import coevolution.life.resources.Resources;
 
 

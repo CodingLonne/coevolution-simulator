@@ -1,9 +1,6 @@
 package coevolution.visual;
 
 import coevolution.life.Creature;
-import coevolution.environment.World;
-import coevolution.visual.OurColors;
-import coevolution.visual.WorldView;
 import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color;
 

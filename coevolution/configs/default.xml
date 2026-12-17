@@ -10,15 +10,15 @@
 	<feature automatic="unselected" name="SexualReproduction"/>
 	<feature automatic="selected" name="BirthTime"/>
 	<feature automatic="unselected" name="BirthBeforeSleep"/>
-	<feature automatic="unselected" name="BirthRightAway"/>
 	<feature manual="selected" name="BirthAtWakeUp"/>
+	<feature automatic="unselected" name="BirthRightAway"/>
 	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
-	<feature automatic="selected" manual="selected" name="ShortTermMemorySleep"/>
+	<feature automatic="selected" name="ShortTermMemorySleep"/>
 	<feature automatic="selected" manual="selected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
-	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
-	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
+	<feature automatic="selected" name="FoodRequirementReproduction"/>
+	<feature automatic="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
 	<feature name="MorningRespawn"/>
 	<feature automatic="unselected" name="FoodAllAtOnce"/>

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import coevolution.environment.World;
 import coevolution.life.resources.Resources;
-import jdk.jshell.spi.ExecutionControl.NotImplementedException;
 
 public class Creature {
 	private int getLitterSize() {
@@ -22,7 +21,6 @@ public class Creature {
 		return litterSize;
 	}
 	
-	private void birthPotentialChildren() {
-		throw new NotImplementedException("Feature Reproduction should enable either AsexualReproduction or SexualReproduction");
-	}
+	// AsexualReproduction and SexualReproduction should implement:
+	// private void birthPotentialChildren() {}
 }

@@ -3,11 +3,9 @@ package coevolution.visual;
 import coevolution.environment.Food;
 import coevolution.environment.World;
 import javafx.collections.ListChangeListener;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import java.util.HashMap;
 import java.util.Map;
-import coevolution.visual.OurColors;
 
 public class WorldView {
     Map<Food, Circle> foodBodies = new HashMap<Food, Circle>();

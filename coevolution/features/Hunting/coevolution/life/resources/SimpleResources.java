@@ -1,7 +1,5 @@
 package coevolution.life.resources;
 
-import coevolution.life.resources.Resources;
-
 public class SimpleResources extends Resources {
 	private int preyEaten;
 	
