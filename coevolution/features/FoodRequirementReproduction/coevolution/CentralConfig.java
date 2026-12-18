@@ -8,6 +8,7 @@ public class CentralConfig {
 
     public CentralConfig() {
         this.foodRequiredPerReproduction = new SimpleIntegerProperty(1);
+        addConfig("foodRequiredPerReproduction", this.foodRequiredPerReproduction);
     }
 
     public int getFoodRequiredPerReproduction() {

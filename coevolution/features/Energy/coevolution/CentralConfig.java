@@ -10,6 +10,8 @@ public class CentralConfig {
     public CentralConfig() {
         this.fullEnergy = new SimpleDoubleProperty(2000);
         this.creatureDensity = new SimpleDoubleProperty(0.0001);
+        addConfig("fullEnergy", this.fullEnergy);
+        addConfig("creatureDensity", this.creatureDensity);
     }
 
     public double getFullEnergy() {

@@ -9,6 +9,7 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
 
 public class WorldView extends Pane implements World.WorldListener {
 	private DoubleProperty centerX = new SimpleDoubleProperty();
@@ -20,7 +21,7 @@ public class WorldView extends Pane implements World.WorldListener {
     public WorldView(World world) {
     	world.addListener(this);
     	this.setBackground(new Background(new BackgroundFill(OurColors.worldOutsideColor, null, null)));
-    	for (Creature creature : world.getCreatures()) {
+    	for (Creature creature : new ArrayList<Creature>(world.getCreatures())) {
     		this.spawnCreature(creature);
     	}
     	// do shape specific configs

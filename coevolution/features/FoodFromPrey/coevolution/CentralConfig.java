@@ -7,6 +7,7 @@ public class CentralConfig {
 	private IntegerProperty minPreyFoodValue;
 	public CentralConfig() {
 	    this.minPreyFoodValue = new SimpleIntegerProperty(1);
+		addConfig("minPreyFoodValue", this.minPreyFoodValue);
 	}
 
 	public int getMinPreyFoodValue() {

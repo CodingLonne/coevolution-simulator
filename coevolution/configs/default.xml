@@ -18,27 +18,27 @@
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature automatic="selected" name="FoodRequirementReproduction"/>
-	<feature automatic="selected" name="FoodDistributionMethods"/>
+	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
-	<feature name="MorningRespawn"/>
-	<feature automatic="unselected" name="FoodAllAtOnce"/>
-	<feature automatic="selected" manual="selected" name="FoodFromPrey"/>
+	<feature automatic="selected" manual="selected" name="MorningRespawn"/>
+	<feature manual="selected" name="FoodAllAtOnce"/>
+	<feature automatic="selected" name="FoodFromPrey"/>
 	<feature automatic="selected" manual="selected" name="Hunting"/>
 	<feature manual="selected" name="SizeBasedHunting"/>
 	<feature automatic="selected" manual="selected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
-	<feature automatic="unselected" name="NightSleep"/>
+	<feature automatic="unselected" name="Naps"/>
+	<feature automatic="selected" manual="selected" name="NightSleep"/>
 	<feature automatic="selected" manual="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
 	<feature automatic="selected" manual="selected" name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
 	<feature manual="selected" name="HuntingGene"/>
 	<feature manual="selected" name="DisengageHuntGene"/>
-	<feature automatic="selected" manual="selected" name="ContinuousGenes"/>
+	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" manual="selected" name="EnumGenes"/>
+	<feature automatic="selected" name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>
 	<feature manual="selected" name="Shelters"/>

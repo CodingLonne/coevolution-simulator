@@ -1,0 +1,182 @@
+----------------------------------------------------
+all features:
+----------------------------------------------------
+Base
+WorldShape,Circle,Square
+Reproduction,AsexualReproduction,SexualReproduction
+BirthTime,BirthBeforeSleep,BirthAtWakeUp,BirthRightAway
+Sleep,Naps,NightSleep
+Energy
+ShortTermMemory,ShortTermMemorySleep,Ignoring
+Food,FoodRequirementReproduction,FoodFromPrey
+FoodDistributionMethods,Expiration,MorningRespawn,FoodAllAtOnce
+Hunting,SizeBasedHunting,DisengageHunt
+Genetics,SpeedGene,SizeGene,SenseGene
+HuntingGene,DisengageHuntGene
+ContinuousGenes,BasicMutation,NormalDistributionMutation
+EnumGenes
+Structures,Shelters,ShelterProtection
+WaterPond,WaterNeed,NoFoodInPonds
+Infographics,List,Graph,Histogram,LiveConfig
+
+----------------------------------------------------
+order constraints per method:
+----------------------------------------------------
+Creature.step: 
+    Base < Energy < Food+Hunting+WaterNeed < BirthRightAway < Sleep < ShortTermMemory
+WorldView.connectToWorld: 
+    Base < Circle+Square+Food+Expiration+Shelters+WaterPond
+Creature.activateGenes+Genome.clone+Genome.getMutatedClone: 
+    Genetics < SpeedGene+SizeGene+SenseGene+HuntingGene+DisengageHuntGene
+World.step:
+    Base < NightSleep+Food+Expiration
+Creature.wakeUp:
+    Sleep<BirthAtWakeUp+ShortTermMemorySleep+Shelters
+Perception.getNecessities:
+    Base < Food+FoodFromPrey+WaterNeed
+GraphPane.addButtons+GraphPane.update:
+    Infographics < List + Graph + Histogram
+World.night:
+    NightSleep<MorningRespawn<FoodAllAtOnce
+World.perceive:
+    Base < Food + WaterNeed
+Creature.canHunt:
+    Hunting < SizeBasedHunting + HuntingGene
+Creature.fallAsleep:
+    Energy < Sleep < ShortTermMemorySleep
+Creature.hasNecesities:
+    Energy < Sleep < WaterNeed
+Creature.reactDesire + Creature.reactNecessity:
+    Base < (ShortTermMemory + DisengageHunt)
+Creature.sleep:
+    Sleep < (Naps + ShortTermMemorySleep)
+MoveableEntity.moveAwayFromCoords:
+    Base < (Circle + Square)
+Perception.filterPerceivedAnythings:
+    Base < Ignoring+SenseGene
+Perception.getDesires+LiveResources.empty+LiveResources.subtract+Resources.isEnoughFor+Resources.minus+SimpleResources.empty:
+    Base < Food+Hunting
+Resources.minSurvivalResources:
+    Energy < Food+Hunting
+App.makeWorld:
+    Base < Infographics
+App.startUp:
+    Base < FoodAllAtOnce
+CentralConfig.getWorldSize+CentralConfig.setWorldSize+CentralConfig.worldSizeProperty:
+    Circle + Square
+World.getDirectionToCenter+World.getDirectionToEdge+World.getDistanceToEdge+World.getRandomPosition+World.isInWorld+World.spawnCreaturesOnEdge:
+    Circle + Square
+World.getRandomFoodPosition:
+    Food < NoFoodInPonds
+World.isFreeForStructure:
+    Structures < Shelters
+World.spawnFood:
+    Food < Expiration
+Creature.consumeNecessities:
+    Sleep < WaterNeed
+Creature.die:
+    Base < Shelters
+Creature.eatPrey:
+    Hunting < FoodFromPrey
+Creature.fallAsleepSafely:
+    Sleep < BirthBeforeSleep
+Creature.getEnergyToShelter:
+    Energy < Shelters
+Creature.getRemainingResources:
+    Base < Sleep
+Creature.getStepCost:
+    Energy < SenseGene
+Creature.isHuntable:
+    Hunting < ShelterProtection
+Creature.isSafeSleepPlace:
+    Sleep < Shelters
+Creature.makeChild:
+    AsexualReproduction < Genetics
+Creature.moveToShelter:
+    Energy < Shelters
+Creature.reactThreat+Creature.wander:
+    Base < ShortTermMemory
+MoveableEntity.moveInDirection:
+    Base < WaterPond
+MoveableEntity.moveInDirection:
+    Circle + Square
+Perception.getThreats:
+    Base < Hunting
+Genome.mutateContinuousGene+Genome.mutatePositiveContinuousGene:
+    BasicMutation + NormalDistributionMutation
+Resources.neededReproductionResources:
+    Reproduction < FoodRequirementReproduction
+GraphPane.toValue:
+    Graph + Histogram
+
+----------------------------------------------------
+Total constraints
+----------------------------------------------------
+
+//total
+Base < Energy < (Food+Hunting+WaterNeed) < BirthRightAway < Sleep < ShortTermMemory+BirthAtWakeUp+ShortTermMemorySleep+Shelters
+Base < WaterPond + DisengageHunt+Ignoring
+Base < Circle+Square
+Base < NightSleep < MorningRespawn < FoodAllAtOnce
+Base < Infographics < List + Graph + Histogram
+Food < NoFoodInPonds+Expiration
+AsexualReproduction < Genetics < SpeedGene+SizeGene+SenseGene+HuntingGene+DisengageHuntGene
+BasicMutation + NormalDistributionMutation
+Reproduction < FoodRequirementReproduction
+Hunting < SizeBasedHunting + HuntingGene+FoodFromPrey+ShelterProtection
+Sleep < Naps + ShortTermMemorySleep+WaterNeed+BirthBeforeSleep
+Structures < Shelters
+Energy < SenseGene
+
+
+// order
+Base 
+WorldShape
+Circle
+Square
+Energy 
+Food
+FoodDistributionMethods
+Expiration
+WaterPond
+WaterNeed
+NoFoodInPonds
+Hunting
+SizeBasedHunting
+FoodFromPrey
+ShelterProtection
+Ignoring
+DisengageHunt
+Reproduction
+AsexualReproduction
+SexualReproduction
+FoodRequirementReproduction
+Genetics
+BasicMutation
+NormalDistributionMutation
+SpeedGene
+SizeGene
+SenseGene
+HuntingGene
+DisengageHuntGene
+ContinuousGenes
+EnumGenes
+BirthRightAway
+Sleep
+NightSleep
+MorningRespawn
+FoodAllAtOnce
+Naps
+BirthBeforeSleep
+BirthAtWakeUp
+Structures
+Shelters
+ShortTermMemory
+ShortTermMemorySleep
+Infographics
+List
+Graph
+Histogram
+
+// issues
+* waterNeed vs Sleep first

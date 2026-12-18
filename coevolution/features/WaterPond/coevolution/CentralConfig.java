@@ -14,6 +14,8 @@ public class CentralConfig {
 	public CentralConfig() {
 		this.waterPondCount = new SimpleIntegerProperty(2);
 		this.waterPondRadius = new SimpleDoubleProperty(80);
+		addConfig("waterPondCount", this.waterPondCount);
+		addConfig("waterPondRadius", this.waterPondRadius);
 	}
 	
 	public int getWaterPondCount() {

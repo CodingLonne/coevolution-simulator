@@ -8,6 +8,7 @@ public class CentralConfig {
 	
 	public CentralConfig() {
 		this.waterRequiredForSurvival = new SimpleIntegerProperty(1);
+		addConfig("waterRequiredForSurvival", this.waterRequiredForSurvival);
 	}
 	
 	public int getWaterRequiredForSurvival() {

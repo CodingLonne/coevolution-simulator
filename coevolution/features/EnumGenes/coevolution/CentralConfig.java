@@ -7,6 +7,7 @@ public class CentralConfig {
 	private DoubleProperty enumMutationChance;
 	public CentralConfig() {
 	    this.enumMutationChance = new SimpleDoubleProperty(0.05);
+		addConfig("enumMutationChance", this.enumMutationChance);
 	}
 
 	public double getEnumMutationChance() {

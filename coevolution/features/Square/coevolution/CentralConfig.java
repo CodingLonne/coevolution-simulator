@@ -5,7 +5,12 @@ import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
     // for the square this is half the side length (same scale as the circle's radius)
-    private DoubleProperty worldSize = new SimpleDoubleProperty(500);
+    private DoubleProperty worldSize;
+    
+    public CentralConfig() {
+    	this.worldSize = new SimpleDoubleProperty(500);
+        addConfig("worldSize", this.worldSize);
+    }
 
     public double getWorldSize() {
     	return worldSize.get(); 
@@ -15,7 +20,7 @@ public class CentralConfig {
     	this.worldSize.set(worldSize); 
     }
     
-    public SimpleDoubleProperty worldSizeProperty() { 
+    public DoubleProperty worldSizeProperty() { 
     	return worldSize; 
     }
 }

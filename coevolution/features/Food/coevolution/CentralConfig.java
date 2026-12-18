@@ -16,6 +16,11 @@ public class CentralConfig {
         this.foodSpawnChancePerTick = new SimpleDoubleProperty(0.03);
         this.maxFoodSpawned = new SimpleIntegerProperty(50);
         this.defaultFoodRadius = new SimpleDoubleProperty(4);
+        addConfig("foodEnergyValue", this.foodEnergyValue);
+        addConfig("foodRequiredForSurvival", this.foodRequiredForSurvival);
+        addConfig("foodSpawnChancePerTick", this.foodSpawnChancePerTick);
+        addConfig("maxFoodSpawned", this.maxFoodSpawned);
+        addConfig("defaultFoodRadius", this.defaultFoodRadius);
     }
 
     public int getFoodEnergyValue() {

@@ -43,3 +43,9 @@ There are 2 types of configs. Those that are selected in FeatureHouse before run
 ## How to run
 Build the project using FeatureHouse. #TODO-elaborate
 From the base folder, go into the `coevolution` folder and execute `mvn clean compile javafx:run` in a terminal.
+
+## TODO
+* refactor configs to be able to use file
+* refactor water into resources
+* refactor resource configs
+* Resolve issue where sleeping creatures get eaten (watchful eye vs immune)

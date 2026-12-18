@@ -7,6 +7,7 @@ public class CentralConfig {
 	private DoubleProperty maxPreySize;
 	public CentralConfig() {
 	    this.maxPreySize = new SimpleDoubleProperty(0.8);
+		addConfig("maxPreySize", this.maxPreySize);
 	}
 
 	public double getMaxPreySize() {

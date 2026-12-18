@@ -10,6 +10,8 @@ public class CentralConfig {
 	public CentralConfig() {
 	    this.defaultSense = new SimpleDoubleProperty(200);
 	    this.senseCostPerUnit = new SimpleDoubleProperty(0.005);
+		addConfig("defaultSense", this.defaultSense);
+		addConfig("senseCostPerUnit", this.senseCostPerUnit);
 	}
 
 	public double getDefaultSense() {

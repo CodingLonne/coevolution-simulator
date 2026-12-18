@@ -7,6 +7,7 @@ public class CentralConfig {
 	private DoubleProperty standardDeviationMutation;
 	public CentralConfig() {
 	    this.standardDeviationMutation = new SimpleDoubleProperty(0.1);
+		addConfig("standardDeviationMutation", this.standardDeviationMutation);
 	}
 
 	public double getStandardDeviationMutation() {

@@ -5,6 +5,7 @@ public class CentralConfig {
 
     public CentralConfig() {
         this.worldSize = new SimpleDoubleProperty(500);
+        addConfig("worldSize", this.worldSize);
     }
 
     public double getWorldSize() {

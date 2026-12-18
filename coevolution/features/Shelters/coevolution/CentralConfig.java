@@ -17,6 +17,9 @@ public class CentralConfig {
 		this.defaultShelterRadius = new SimpleDoubleProperty(25);
 		this.shelterCapacity = new SimpleIntegerProperty(2);
 		this.shelterCount = new SimpleIntegerProperty(3);
+		addConfig("defaultShelterRadius", this.defaultShelterRadius);
+		addConfig("shelterCapacity", this.shelterCapacity);
+		addConfig("shelterCount", this.shelterCount);
 	}
 	
 	public double getDefaultShelterRadius() {

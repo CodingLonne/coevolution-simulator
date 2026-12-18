@@ -9,6 +9,7 @@ public class CentralConfig {
     private IntegerProperty maxLitterSize;
     public CentralConfig() {
     	this.maxLitterSize = new SimpleIntegerProperty(1);
+        addConfig("maxLitterSize", this.maxLitterSize);
     }
     
     public int getMaxLitterSize() {

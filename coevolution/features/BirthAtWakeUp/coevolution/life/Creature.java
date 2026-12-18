@@ -1,7 +1,7 @@
 package coevolution.life;
 
 public class Creature {
-	public void wakeUp() {
+	public void attemptBirth() {
 		birthPotentialChildren();
 	}
 }
