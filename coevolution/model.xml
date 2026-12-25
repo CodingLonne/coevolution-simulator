@@ -29,7 +29,7 @@
 					<feature name="BirthRightAway"/>
 				</alt>
 			</and>
-			<and name="ShortTermMemory">
+			<and hidden="true" name="ShortTermMemory">
 				<graphics key="collapsed" value="false"/>
 				<feature hidden="true" name="ShortTermMemorySleep"/>
 				<feature name="Ignoring"/>
@@ -67,7 +67,7 @@
 				<feature name="SenseGene"/>
 				<feature name="HuntingGene"/>
 				<feature name="DisengageHuntGene"/>
-				<alt name="ContinuousGenes">
+				<alt abstract="true" name="ContinuousGenes">
 					<graphics key="collapsed" value="false"/>
 					<feature name="BasicMutation"/>
 					<feature name="NormalDistributionMutation"/>
@@ -76,15 +76,19 @@
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
 			<and name="Structures">
+				<graphics key="collapsed" value="false"/>
 				<and name="Shelters">
+					<graphics key="collapsed" value="false"/>
 					<feature hidden="true" name="ShelterProtection"/>
 				</and>
 				<and name="WaterPond">
+					<graphics key="collapsed" value="false"/>
 					<feature name="WaterNeed"/>
 					<feature hidden="true" name="NoFoodInPonds"/>
 				</and>
 			</and>
 			<or name="Infographics">
+				<graphics key="collapsed" value="false"/>
 				<feature name="List"/>
 				<feature name="Graph"/>
 				<feature name="Histogram"/>
@@ -154,10 +158,10 @@
 			</eq>
 		</rule>
 		<rule>
-			<imp>
+			<eq>
 				<var>DisengageHunt</var>
 				<var>Ignoring</var>
-			</imp>
+			</eq>
 		</rule>
 		<rule>
 			<imp>
@@ -213,6 +217,12 @@
 				<var>BirthAtWakeUp</var>
 				<var>NightSleep</var>
 			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<var>ShortTermMemory</var>
+				<var>DisengageHunt</var>
+			</eq>
 		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
