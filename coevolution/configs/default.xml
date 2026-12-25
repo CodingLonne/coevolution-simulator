@@ -43,8 +43,8 @@
 	<feature automatic="selected" manual="selected" name="Structures"/>
 	<feature manual="selected" name="Shelters"/>
 	<feature automatic="selected" name="ShelterProtection"/>
-	<feature automatic="selected" manual="selected" name="WaterPond"/>
-	<feature manual="selected" name="WaterNeed"/>
+	<feature manual="selected" name="WaterPond"/>
+	<feature name="WaterNeed"/>
 	<feature automatic="selected" name="NoFoodInPonds"/>
 	<feature automatic="selected" manual="selected" name="Infographics"/>
 	<feature manual="selected" name="List"/>
