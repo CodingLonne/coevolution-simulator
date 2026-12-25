@@ -50,4 +50,5 @@
 	<feature manual="selected" name="List"/>
 	<feature manual="selected" name="Graph"/>
 	<feature manual="selected" name="Histogram"/>
+	<feature manual="selected" name="ConfigFromFile"/>
 </configuration>

@@ -112,6 +112,8 @@ contains,Shelter,Shelters
 distanceToBorder,Shelter,Shelters
 getRandomFoodPosition,World,Food;NoFoodInPonds
 isInWaterPond,World,NoFoodInPonds
+loadFromFile,CentralConfig,ConfigFromFile
+attemptSet,CentralConfig,ConfigFromFile
 getSpeed,Genome,SpeedGene
 setSpeed,Genome,SpeedGene
 makeWorld,App,Base;Infographics
@@ -261,6 +263,7 @@ getSleepEnergyRecoveryPerTick,CentralConfig,Naps
 setSleepEnergyRecoveryPerTick,CentralConfig,Naps
 sleepEnergyRecoveryPerTickProperty,CentralConfig,Naps
 addConfig,CentralConfig,Base
+getConfig,CentralConfig,Base
 getFps,CentralConfig,Base
 setFps,CentralConfig,Base
 fpsProperty,CentralConfig,Base

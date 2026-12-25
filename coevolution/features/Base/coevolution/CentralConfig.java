@@ -1,5 +1,6 @@
 package coevolution;
 
+import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
 import javafx.beans.property.DoubleProperty;
@@ -26,6 +27,14 @@ public class CentralConfig {
 	
 	private void addConfig(String name, Object property) {
 		configsByString.put(name, property);
+	}
+	
+	public Object getConfig(String name) {
+		return configsByString.getOrDefault(name, null);
+	}
+	
+	public Set<String> getConfigNames() {
+		return this.configsByString.keySet();
 	}
 	
 	public int getFps() {
