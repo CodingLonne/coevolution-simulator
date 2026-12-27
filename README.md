@@ -95,6 +95,11 @@ There are several infographics that are displayed to the right of the world. You
 There are a few features that interact with configs. One of these is the `ConfigFromFile`-feature, which loads the configured parameters from a file. By default, it does this from a file named `configurations.yml` which is located in the 'coevolution' folder.
 
 ### Runtime Configs
+The runtime configs are all the configs which can be manipulated during runtime or via a configurations-yml file. These are usually numerical values. Here they are all listed:
+* `fps`: This parameter determines the amount of frames (or `step`-calls) per second.
+* `defaultRadius`: This parameter determines the radius that get spawned in initially.
+* `defaultSpeed`: This parameter determines the speed that get spawned in initially.
+
 
 ## How to run
 Build the project using FeatureHouse. #TODO-elaborate

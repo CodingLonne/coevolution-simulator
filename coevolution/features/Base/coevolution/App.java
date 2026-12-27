@@ -3,10 +3,13 @@ package coevolution;
 import coevolution.environment.World;
 import coevolution.visual.WorldView;
 import coevolution.visual.utils.ZoomableScrollPane;
+import java.lang.Number;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.util.Duration;
 import javafx.application.Application;
 import javafx.scene.paint.Color;
@@ -44,8 +47,9 @@ public class App extends Application {
 		primaryStage.setScene(scene);
 		primaryStage.show();
 		
-		this.timeline.play();
-		timeline.play();
+		if (this.timeline != null) {
+			this.timeline.play();
+		}
 	}
 	
 
@@ -59,11 +63,35 @@ public class App extends Application {
 	// ---------------------------------------------------------------
 	
 	private void startup() {
+		init_classes();
+        world.spawnCreaturesOnEdge(10);
+	}
+	
+	private void init_classes() {
 		this.config = new CentralConfig();
 		this.world = new World(config);
-		this.timeline = new Timeline(new KeyFrame(new Duration(1000d/this.config.getFps()), step));
-        this.timeline.setCycleCount(Timeline.INDEFINITE);
-        world.spawnCreaturesOnEdge(10);
+		init_timeline(this.config.getFps());
+		this.config.fpsProperty().addListener(new ChangeListener<Number>() {
+			@Override
+			public void changed(ObservableValue<? extends Number> observable, Number oldValue, Number newValue) {
+				init_timeline(newValue.intValue());
+				if (timeline != null) {
+					timeline.play();
+				}
+			}
+		});
+	}
+	
+	private void init_timeline(int fps) {
+		if (this.timeline != null) {
+			this.timeline.stop();
+		}
+		if (fps <= 0) {
+			this.timeline = null;
+		} else {
+			this.timeline = new Timeline(new KeyFrame(new Duration(1000d/fps), step));
+	        this.timeline.setCycleCount(Timeline.INDEFINITE);
+		}
 	}
 	
 	// ---------------------------------------------------------------

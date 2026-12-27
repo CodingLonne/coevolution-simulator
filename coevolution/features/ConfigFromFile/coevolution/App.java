@@ -19,19 +19,20 @@ import java.io.IOException;
 
 
 public class App extends Application {
+	private String defaultConfigFilename = "configurations.yml";
 	
 	
 	// ---------------------------------------------------------------
 	// Startup methods
 	// ---------------------------------------------------------------
 	
-	private void startup() {
+	private void init_classes() {
 		original();
-		this.config.loadFromFile("configurations.yml");
+		this.config.loadFromFile(defaultConfigFilename);
 		try {
-			this.config.writeInFile("configurations.yml");
+			this.config.writeInFile(defaultConfigFilename);
 		} catch (IOException e) {
-			System.out.println(String.format("Could not write config to file '%s'", "configurations.yml"));
+			System.out.println(String.format("Could not write config to file '%s'", defaultConfigFilename));
 			e.printStackTrace();
 		}
 	}

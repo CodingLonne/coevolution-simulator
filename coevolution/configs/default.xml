@@ -13,9 +13,9 @@
 	<feature automatic="unselected" name="BirthBeforeSleep"/>
 	<feature manual="selected" name="BirthAtWakeUp"/>
 	<feature automatic="unselected" name="BirthRightAway"/>
-	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
-	<feature automatic="selected" name="ShortTermMemorySleep"/>
-	<feature automatic="selected" manual="selected" name="Ignoring"/>
+	<feature name="ShortTermMemory"/>
+	<feature name="ShortTermMemorySleep"/>
+	<feature name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
 	<feature automatic="selected" manual="selected" name="Sleep"/>
 	<feature automatic="unselected" name="Naps"/>
@@ -26,24 +26,24 @@
 	<feature manual="selected" name="Expiration"/>
 	<feature automatic="selected" manual="selected" name="MorningRespawn"/>
 	<feature manual="selected" name="FoodAllAtOnce"/>
-	<feature automatic="selected" name="FoodFromPrey"/>
-	<feature automatic="selected" manual="selected" name="Hunting"/>
-	<feature manual="selected" name="SizeBasedHunting"/>
-	<feature automatic="selected" manual="selected" name="DisengageHunt"/>
+	<feature name="FoodFromPrey"/>
+	<feature name="Hunting"/>
+	<feature name="SizeBasedHunting"/>
+	<feature name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature automatic="selected" manual="selected" name="SizeGene"/>
+	<feature name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
-	<feature manual="selected" name="HuntingGene"/>
-	<feature manual="selected" name="DisengageHuntGene"/>
+	<feature name="HuntingGene"/>
+	<feature name="DisengageHuntGene"/>
 	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" name="EnumGenes"/>
+	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>
-	<feature manual="selected" name="Shelters"/>
-	<feature automatic="selected" name="ShelterProtection"/>
+	<feature name="Shelters"/>
+	<feature name="ShelterProtection"/>
 	<feature manual="selected" name="WaterPond"/>
 	<feature name="WaterNeed"/>
 	<feature automatic="selected" name="NoFoodInPonds"/>
