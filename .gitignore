@@ -11,3 +11,4 @@ coevolution/configs/default.xml
 
 Project_report.pdf
 coevolution/.settings/org.eclipse.core.resources.prefs
+__pycache__/

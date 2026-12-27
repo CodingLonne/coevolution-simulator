@@ -20,8 +20,10 @@
 			</alt>
 			<and mandatory="true" name="Reproduction">
 				<graphics key="collapsed" value="false"/>
-				<feature name="AsexualReproduction"/>
-				<feature name="SexualReproduction"/>
+				<alt abstract="true" mandatory="true" name="ReproductionKind">
+					<feature name="AsexualReproduction"/>
+					<feature name="SexualReproduction"/>
+				</alt>
 				<alt abstract="true" mandatory="true" name="BirthTime">
 					<graphics key="collapsed" value="false"/>
 					<feature name="BirthBeforeSleep"/>
@@ -36,6 +38,11 @@
 			</and>
 			<and mandatory="true" name="Energy">
 				<graphics key="collapsed" value="false"/>
+				<alt name="Sleep">
+					<graphics key="collapsed" value="false"/>
+					<feature name="Naps"/>
+					<feature name="NightSleep"/>
+				</alt>
 				<and name="Food">
 					<graphics key="collapsed" value="false"/>
 					<feature hidden="true" mandatory="true" name="FoodRequirementReproduction"/>
@@ -47,18 +54,13 @@
 							<feature name="FoodAllAtOnce"/>
 						</and>
 					</or>
-					<feature name="FoodFromPrey"/>
+					<feature hidden="true" name="FoodFromPrey"/>
 				</and>
 				<and name="Hunting">
 					<graphics key="collapsed" value="false"/>
 					<feature name="SizeBasedHunting"/>
 					<feature name="DisengageHunt"/>
 				</and>
-				<alt name="Sleep">
-					<graphics key="collapsed" value="false"/>
-					<feature name="Naps"/>
-					<feature name="NightSleep"/>
-				</alt>
 			</and>
 			<and name="Genetics">
 				<graphics key="collapsed" value="false"/>
@@ -72,7 +74,7 @@
 					<feature name="BasicMutation"/>
 					<feature name="NormalDistributionMutation"/>
 				</alt>
-				<feature name="EnumGenes"/>
+				<feature hidden="true" name="EnumGenes"/>
 			</and>
 			<feature mandatory="true" name="LiveConfig"/>
 			<and name="Structures">
@@ -89,7 +91,7 @@
 			</and>
 			<or name="Infographics">
 				<graphics key="collapsed" value="false"/>
-				<feature name="List"/>
+				<feature name="CreatureList"/>
 				<feature name="Graph"/>
 				<feature name="Histogram"/>
 			</or>
@@ -135,15 +137,6 @@
 		</rule>
 		<rule>
 			<eq>
-				<conj>
-					<var>Food</var>
-					<var>Hunting</var>
-				</conj>
-				<var>FoodFromPrey</var>
-			</eq>
-		</rule>
-		<rule>
-			<eq>
 				<var>HuntingGene</var>
 				<var>EnumGenes</var>
 			</eq>
@@ -167,17 +160,6 @@
 			<imp>
 				<var>DisengageHuntGene</var>
 				<var>DisengageHunt</var>
-			</imp>
-		</rule>
-		<rule>
-			<imp>
-				<var>Reproduction</var>
-				<eq>
-					<var>SexualReproduction</var>
-					<not>
-						<var>AsexualReproduction</var>
-					</not>
-				</eq>
 			</imp>
 		</rule>
 		<rule>
@@ -224,6 +206,15 @@
 				<var>DisengageHunt</var>
 			</eq>
 		</rule>
+		<rule>
+			<eq>
+				<conj>
+					<var>Food</var>
+					<var>Hunting</var>
+				</conj>
+				<var>FoodFromPrey</var>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
@@ -257,7 +248,6 @@
 		<feature name="SenseGene"/>
 		<feature name="HuntingGene"/>
 		<feature name="DisengageHuntGene"/>
-		<feature name="ContinuousGenes"/>
 		<feature name="BasicMutation"/>
 		<feature name="NormalDistributionMutation"/>
 		<feature name="EnumGenes"/>
@@ -269,9 +259,9 @@
 		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
 		<feature name="Infographics"/>
-		<feature name="List"/>
 		<feature name="Graph"/>
 		<feature name="Histogram"/>
 		<feature name="ConfigFromFile"/>
+		<feature name="CreatureList"/>
 	</featureOrder>
 </featureModel>
