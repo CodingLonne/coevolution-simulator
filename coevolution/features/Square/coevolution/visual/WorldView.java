@@ -9,8 +9,8 @@ public class WorldView extends Pane implements World.WorldListener{
 
     private void connectToWorld(World world) {
     	original(world);
-        this.prefWidthProperty().bind(world.halfSizeProperty().multiply(2 * 1.2));
-        this.prefHeightProperty().bind(world.halfSizeProperty().multiply(2 * 1.2));
+        this.prefWidthProperty().bind(world.halfSizeProperty().multiply(2 * 3));
+        this.prefHeightProperty().bind(world.halfSizeProperty().multiply(2 * 3));
         centerXProperty().bind(prefWidthProperty().divide(2));
         centerYProperty().bind(prefHeightProperty().divide(2));
         background = new Rectangle();

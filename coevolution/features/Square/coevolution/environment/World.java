@@ -11,6 +11,7 @@ public class World {
 
     public World(CentralConfig config) {
         halfSizeProperty = new SimpleDoubleProperty(config.getWorldSize());
+        halfSizeProperty.bind(config.worldSizeProperty());
     }
 
     public double getHalfSize() { return halfSizeProperty.get(); }

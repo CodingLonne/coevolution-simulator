@@ -99,6 +99,8 @@ The runtime configs are all the configs which can be manipulated during runtime 
 * `fps`: This parameter determines the amount of frames (or `step`-calls) per second.
 * `defaultRadius`: This parameter determines the radius that get spawned in initially.
 * `defaultSpeed`: This parameter determines the speed that get spawned in initially.
+* `WorldSize`: This parameter determines the radius of the world when it is circular or square.
+
 
 
 ## How to run

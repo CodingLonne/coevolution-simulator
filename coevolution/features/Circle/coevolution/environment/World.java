@@ -12,6 +12,7 @@ public class World {
     
     public World(CentralConfig config) {
         radiusProperty = new SimpleDoubleProperty(config.getWorldSize());
+        radiusProperty.bind(config.worldSizeProperty());
     }
 
     // spawn n creatures equally spaced along the edge

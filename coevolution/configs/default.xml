@@ -3,8 +3,8 @@
 	<feature automatic="selected" name="coevolution"/>
 	<feature automatic="selected" name="Base"/>
 	<feature automatic="selected" name="WorldShape"/>
-	<feature manual="selected" name="Circle"/>
-	<feature automatic="unselected" name="Square"/>
+	<feature automatic="unselected" name="Circle"/>
+	<feature manual="selected" name="Square"/>
 	<feature automatic="selected" name="Reproduction"/>
 	<feature automatic="selected" name="ReproductionKind"/>
 	<feature manual="selected" name="AsexualReproduction"/>
