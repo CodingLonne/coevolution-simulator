@@ -100,9 +100,24 @@ The runtime configs are all the configs which can be manipulated during runtime 
 * `defaultRadius`: This parameter determines the radius that get spawned in initially.
 * `defaultSpeed`: This parameter determines the speed that get spawned in initially.
 * `worldSize`: This parameter determines the radius of the world when it is circular or square.
+#### Breeding configs
 * `litterSize`: This parameter determines the amount of children a creature is able to get in 1 labour. This only applies when birth time is not set to immediately, because then the birth limitation is based on cooldown instead.
 * `birthCooldown`: This parameter determines the cooldown between birthing children.
+* `foodRequiredPerReproduction`: This parameter determines the amount of food needed for reproduction.
+#### Energy configs
+* `fullEnergy`: This parameter determines the maximum energy a creature is able to charge to.
+* `creatureDensity`: This parameter influences the energy use per step for creatures. Since energy consumption is based on the kinetic formula `0.5*m*v^2`, we need the creature density to convert from radius/size to mass.
+* `foodEnergyValue`: Optionally food can restore energy to its consumer. This parameter determines how much.
+#### Food configs
+* `foodRequiredForSurvival`: This parameter determines the amount of food needed for to survive sleep.
+* `foodSpawnChancePerTick`: This parameter determines the chance that food spawns per tick.
+* `maxFoodSpawned`: This parameter determines the max amount of food that gets to exist at once.
+* `minFoodExpirationTime`: This parameter determines the minimal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
+* `minFoodExpirationTime`: This parameter determines the maximal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
+* `minPreyFoodValue`: The base amount of food prey gives.
 
+#### Visual configs
+* `defaultFoodRadius`: The radius of food
 
 
 ## How to run
@@ -116,3 +131,4 @@ From the base folder, go into the `coevolution` folder and execute `mvn clean co
 * Fix Sleeping creatures interaction with hunting
 * Add sleep spots as a feature, so shelters and edge can both be disabled or enabled when sleep is selected. Maybe add 'goals' to movable entity to facilitate this.
 * make options for how much energy children start with
+* Add corpses of dead creatures when they die (improves hunting)
