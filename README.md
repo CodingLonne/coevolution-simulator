@@ -99,7 +99,9 @@ The runtime configs are all the configs which can be manipulated during runtime 
 * `fps`: This parameter determines the amount of frames (or `step`-calls) per second.
 * `defaultRadius`: This parameter determines the radius that get spawned in initially.
 * `defaultSpeed`: This parameter determines the speed that get spawned in initially.
-* `WorldSize`: This parameter determines the radius of the world when it is circular or square.
+* `worldSize`: This parameter determines the radius of the world when it is circular or square.
+* `litterSize`: This parameter determines the amount of children a creature is able to get in 1 labour. This only applies when birth time is not set to immediately, because then the birth limitation is based on cooldown instead.
+* `birthCooldown`: This parameter determines the cooldown between birthing children.
 
 
 
@@ -113,3 +115,4 @@ From the base folder, go into the `coevolution` folder and execute `mvn clean co
 * Resolve issue where sleeping creatures get eaten (watchful eye vs immune)
 * Fix Sleeping creatures interaction with hunting
 * Add sleep spots as a feature, so shelters and edge can both be disabled or enabled when sleep is selected. Maybe add 'goals' to movable entity to facilitate this.
+* make options for how much energy children start with

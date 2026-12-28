@@ -1,7 +1,10 @@
+package coevolution;
+
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
-    private SimpleDoubleProperty worldSize;
+    private DoubleProperty worldSize;
 
     public CentralConfig() {
         this.worldSize = new SimpleDoubleProperty(500);

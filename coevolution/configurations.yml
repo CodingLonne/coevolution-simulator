@@ -1,4 +1,3 @@
-maxLitterSize: 1
 foodEnergyValue: 0
 defaultSense: 200.0
 minFoodExpirationTime: 1000
@@ -10,11 +9,12 @@ senseCostPerUnit: 0.005
 standardDeviationMutation: 0.1
 creatureDensity: 1.0E-4
 defaultRadius: 15.0
-fullEnergy: 2000.0
+fullEnergy: 6000.0
 defaultSpeed: 1.4
-maxFoodSpawned: 100
-foodRequiredPerReproduction: 1
+birthCooldown: 0
+maxFoodSpawned: 300
+foodRequiredPerReproduction: 0
 foodRequiredForSurvival: 1
 worldSize: 2500.0
-foodSpawnChancePerTick: 0.03
+foodSpawnChancePerTick: 1.0
 maxFoodExpirationTime: 3000
