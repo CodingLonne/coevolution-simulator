@@ -11,13 +11,37 @@ public class World {
 	private final List<WaterPond> waterPonds = new ArrayList<WaterPond>();
 	
 	public World(CentralConfig config) {
-		for (int i = 0; i < config.getWaterPondCount(); i++) {
-			placeWaterPond();
-		}
+		placeWaterPonds(config.getWaterPondCount());
+		config.waterPondCountProperty().addListener(new ChangeListener<Number>() {
+			@Override
+			public void changed(ObservableValue<? extends Number> observable, Number oldValue, Number newValue) {
+				int oldCount = oldValue.intValue();
+				int newCount = newValue.intValue();
+				if (oldCount > newCount) {
+					removeWaterPonds(oldCount-newCount);
+				} else if (newCount > oldCount) {
+					placeWaterPonds(newCount-oldCount);
+				}
+			}
+		});
 	}
 	
 	public List<WaterPond> getWaterPonds() {
 		return waterPonds;
+	}
+	
+	public void placeWaterPonds(int count) {
+		for (int i = 0; i < count; i++) {
+			placeWaterPond();
+		}
+	}
+	
+	public void removeWaterPonds(int count) {
+		for (int i = 0; i < count; i++) {
+			if (!waterPonds.isEmpty()) {
+				waterPonds.remove(0);
+			}
+		}
 	}
 	
 	private void placeWaterPond() {

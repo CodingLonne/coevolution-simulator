@@ -2,7 +2,7 @@ defaultShelterRadius: 25.0
 foodEnergyValue: 0
 defaultSense: 200.0
 minFoodExpirationTime: 1000
-waterPondCount: 2
+waterPondCount: 5
 defaultFoodRadius: 4.0
 fps: 100
 sleepEnergyRecoveryPerTick: 2.0
