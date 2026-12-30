@@ -116,6 +116,17 @@ The runtime configs are all the configs which can be manipulated during runtime 
 * `minFoodExpirationTime`: This parameter determines the maximal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
 * `minPreyFoodValue`: The base amount of food prey gives.
 
+#### Hunting configs
+* `maxPreySize`: This parameter determines the maximum size that a hunter is allowed to hunt. If set to 1, a hunter is only allowed to hunt smaller creatures.
+
+#### Sleeping configs
+* `sleepEnergyRecoveryPerTick`: The amount of energy that gets recovered per tick when napping.
+
+#### Structures
+* `defaultShelterRadius`: This parameter determines the size of shelters.
+* `shelterCapacity`: This parameter determines the amount of creatures a shelter can house.
+* `shelterCount`: This parameter determines how many shelters get spawned.
+
 #### Visual configs
 * `defaultFoodRadius`: The radius of food
 
@@ -132,3 +143,5 @@ From the base folder, go into the `coevolution` folder and execute `mvn clean co
 * Add sleep spots as a feature, so shelters and edge can both be disabled or enabled when sleep is selected. Maybe add 'goals' to movable entity to facilitate this.
 * make options for how much energy children start with
 * Add corpses of dead creatures when they die (improves hunting)
+* Add gene that decides how many energy is put into offspring and ability for creature to distribute energy among offspring unequally
+* add gene for variable speed per situation 

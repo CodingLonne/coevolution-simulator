@@ -5,12 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Shelter extends Structure {
-	private final int capacity;
 	private final List<Creature> creatures = new ArrayList<Creature>();
 	
-	public Shelter(World world, double x, double y, int capacity) {
+	public Shelter(World world, double x, double y) {
 		super(world, x, y, world.getConfig().getDefaultShelterRadius());
-		this.capacity = capacity;
 	}
 	
 	public boolean addCreature(Creature creature) {
@@ -29,7 +27,7 @@ public class Shelter extends Structure {
 	}
 	
 	public boolean hasRoom() {
-		return creatures.size() < capacity;
+		return creatures.size() < getWorld().getConfig().getShelterCapacity();
 	}
 	
 	public boolean contains(Entity entity) {

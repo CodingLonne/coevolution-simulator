@@ -17,15 +17,15 @@
 	<feature automatic="unselected" name="ShortTermMemorySleep"/>
 	<feature automatic="unselected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
-	<feature name="Sleep"/>
-	<feature name="Naps"/>
-	<feature name="NightSleep"/>
+	<feature automatic="selected" name="Sleep"/>
+	<feature manual="selected" name="Naps"/>
+	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
 	<feature automatic="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
 	<feature name="MorningRespawn"/>
-	<feature name="FoodAllAtOnce"/>
+	<feature automatic="unselected" name="FoodAllAtOnce"/>
 	<feature automatic="unselected" name="FoodFromPrey"/>
 	<feature automatic="unselected" name="Hunting"/>
 	<feature automatic="unselected" name="SizeBasedHunting"/>
@@ -42,7 +42,7 @@
 	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>
-	<feature name="Shelters"/>
+	<feature manual="selected" name="Shelters"/>
 	<feature automatic="unselected" name="ShelterProtection"/>
 	<feature manual="selected" name="WaterPond"/>
 	<feature name="WaterNeed"/>
