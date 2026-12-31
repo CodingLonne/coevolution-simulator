@@ -22,21 +22,22 @@ def generate_property(name: str, kind: Literal["int", "double", "str", "bool"]) 
 
     return _imports(prop_class, simple_prop_class) + (
         f"\n"
-        f"private {prop_class} {name}Property;\n"
+        f"private {prop_class} {name};\n"
         f"public CentralConfig() {{\n"
-        f"    this.{name}Property = new {simple_prop_class}({default});\n"
+        f"    this.{name} = new {simple_prop_class}({default});\n"
+        f"    addConfig(\"{name}\", this.{name});\n"
         f"}}\n"
         f"\n"
         f"public {java_type} get{capitalized}() {{\n"
-        f"    return {name}Property.get();\n"
+        f"    return {name}.get();\n"
         f"}}\n"
         f"\n"
         f"public void set{capitalized}({java_type} {name}) {{\n"
-        f"    {name}Property.set({name});\n"
+        f"    this.{name}.set({name});\n"
         f"}}\n"
         f"\n"
         f"public {prop_class} {name}Property() {{\n"
-        f"    return {name}Property;\n"
+        f"    return {name};\n"
         f"}}"
     )
 

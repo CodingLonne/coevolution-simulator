@@ -22,5 +22,5 @@ public class Creature {
 	}
 	
 	// AsexualReproduction and SexualReproduction should implement:
-	// private void birthPotentialChildren() {}
+	// private List<Creature> birthPotentialChildren() {}
 }

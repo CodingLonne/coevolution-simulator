@@ -34,6 +34,7 @@ public class CentralConfig {
 			"standardDeviationMutation",
 			"enumMutationChance",
 			"fullEnergy",
+			"newbornEnergy",
 			"creatureDensity",
 			"foodEnergyValue",
 			"senseCostPerUnit",

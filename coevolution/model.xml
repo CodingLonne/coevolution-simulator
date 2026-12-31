@@ -21,6 +21,7 @@
 			<and mandatory="true" name="Reproduction">
 				<graphics key="collapsed" value="false"/>
 				<alt abstract="true" mandatory="true" name="ReproductionKind">
+					<graphics key="collapsed" value="false"/>
 					<feature name="AsexualReproduction"/>
 					<feature name="SexualReproduction"/>
 				</alt>
@@ -30,6 +31,10 @@
 					<feature name="BirthAtWakeUp"/>
 					<feature name="BirthRightAway"/>
 				</alt>
+				<and mandatory="true" name="EnergyNewborns">
+					<graphics key="collapsed" value="false"/>
+					<feature name="EnergyFromParent"/>
+				</and>
 			</and>
 			<and hidden="true" name="ShortTermMemory">
 				<graphics key="collapsed" value="false"/>
@@ -222,25 +227,27 @@
 		<feature name="Reproduction"/>
 		<feature name="AsexualReproduction"/>
 		<feature name="SexualReproduction"/>
+		<feature name="EnergyNewborns"/>
+		<feature name="EnergyFromParent"/>
 		<feature name="BirthBeforeSleep"/>
-		<feature name="BirthAtWakeUp"/>
 		<feature name="BirthRightAway"/>
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="Ignoring"/>
 		<feature name="Energy"/>
-		<feature name="Sleep"/>
-		<feature name="Naps"/>
-		<feature name="NightSleep"/>
 		<feature name="Food"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Expiration"/>
-		<feature name="MorningRespawn"/>
-		<feature name="FoodAllAtOnce"/>
 		<feature name="FoodFromPrey"/>
 		<feature name="Hunting"/>
 		<feature name="SizeBasedHunting"/>
 		<feature name="DisengageHunt"/>
+		<feature name="Sleep"/>
+		<feature name="Naps"/>
+		<feature name="NightSleep"/>
+		<feature name="MorningRespawn"/>
+		<feature name="FoodAllAtOnce"/>
+		<feature name="BirthAtWakeUp"/>
 		<feature name="Genetics"/>
 		<feature name="SpeedGene"/>
 		<feature name="SizeGene"/>
@@ -257,9 +264,9 @@
 		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
 		<feature name="Infographics"/>
-		<feature name="CreatureList"/>
 		<feature name="Graph"/>
 		<feature name="Histogram"/>
 		<feature name="ConfigFromFile"/>
+		<feature name="CreatureList"/>
 	</featureOrder>
 </featureModel>
