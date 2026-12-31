@@ -148,12 +148,12 @@ Build the project using FeatureHouse. #TODO-elaborate
 From the base folder, go into the `coevolution` folder and execute `mvn clean compile javafx:run` in a terminal.
 
 ## TODO
-* refactor water into resources
-* refactor resource configs
+* Refactor water into resources
+* Refactor resource configs
 * Resolve issue where sleeping creatures get eaten (watchful eye vs immune)
 * Fix Sleeping creatures interaction with hunting
 * Add sleep spots as a feature, so shelters and edge can both be disabled or enabled when sleep is selected. Maybe add 'goals' to movable entity to facilitate this.
-* make options for how much energy children start with
+* Make options for how much energy children start with
 * Add corpses of dead creatures when they die (improves hunting)
 * Add gene that decides how many energy is put into offspring and ability for creature to distribute energy among offspring unequally
 * add gene for variable speed per situation 
