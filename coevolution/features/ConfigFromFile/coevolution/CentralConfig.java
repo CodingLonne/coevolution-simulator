@@ -9,6 +9,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.String;
 import java.lang.Object;
+import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import org.yaml.snakeyaml.DumperOptions;
@@ -19,15 +20,47 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
+	private List<String> allPossibleConfigNames = List.of(
+			"fps",
+			"defaultRadius",
+			"defaultSpeed",
+			"defaultSense",
+			"worldSize",
+			"litterSize",
+			"birthCooldown",
+			"foodRequiredPerReproduction",
+			"maxContinuousMutation",
+			"standardDeviationMutation",
+			"enumMutationChance",
+			"fullEnergy",
+			"creatureDensity",
+			"foodEnergyValue",
+			"senseCostPerUnit",
+			"foodRequiredForSurvival",
+			"waterRequiredForSurvival",
+			"foodSpawnChancePerTick",
+			"maxFoodSpawned",
+			"minFoodExpirationTime",
+			"maxFoodExpirationTime",
+			"minPreyFoodValue",
+			"maxPreySize",
+			"sleepEnergyRecoveryPerTick",
+			"defaultShelterRadius",
+			"shelterCapacity",
+			"shelterCount",
+			"waterPondRadius",
+			"waterPondCount",
+			"defaultFoodRadius"
+			);
 	public void loadFromFile(String filepath) {
 		try {
 			InputStream inputStream = new FileInputStream(new File(filepath));
 	
 			Yaml yaml = new Yaml();
 			Map<String, Object> data = yaml.load(inputStream);
-			for (String key : data.keySet()) {
-				Object value = data.get(key);
-				attemptSet(key, value);
+			for (String key : allPossibleConfigNames) {
+				Object value = data.getOrDefault(key, null);
+				if (value != null) attemptSet(key, value);
 			}
 		} catch (FileNotFoundException e) {
 			System.out.println(String.format("'%s'-file not found", filepath));
@@ -53,7 +86,7 @@ public class CentralConfig {
 	
 	public void writeInFile(String filepath) throws IOException {
 		Map<String, Object> dataMap = new HashMap<String, Object>();
-		for (String key : getConfigNames()) {
+		for (String key : allPossibleConfigNames) {
 			Object configProperty = getConfig(key);
 			if (configProperty instanceof DoubleProperty) {
 				dataMap.put(key, ((DoubleProperty) configProperty).getValue());

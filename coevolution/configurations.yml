@@ -7,8 +7,8 @@ defaultFoodRadius: 4.0
 fps: 100
 sleepEnergyRecoveryPerTick: 2.0
 waterPondRadius: 80.0
-senseCostPerUnit: 0.005
 standardDeviationMutation: 0.1
+senseCostPerUnit: 0.005
 shelterCapacity: 2
 creatureDensity: 1.0E-4
 defaultRadius: 15.0
