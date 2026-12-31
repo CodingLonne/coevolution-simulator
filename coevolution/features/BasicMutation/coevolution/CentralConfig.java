@@ -1,21 +1,25 @@
 package coevolution;
 
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
+
 public class CentralConfig {
-	private DoubleProperty maxContinuousMutationProperty;
+	private DoubleProperty maxContinuousMutation;
 	
 	public CentralConfig() {
-	    this.maxContinuousMutationProperty = new SimpleDoubleProperty(0.1);
+	    this.maxContinuousMutation = new SimpleDoubleProperty(0.1);
+		addConfig("maxContinuousMutation", this.maxContinuousMutation);
 	}
 
 	public double getMaxContinuousMutation() {
-	    return maxContinuousMutationProperty.get();
+	    return maxContinuousMutation.get();
 	}
 
 	public void setMaxContinuousMutation(double maxContinuousMutation) {
-	    maxContinuousMutationProperty.set(maxContinuousMutation);
+	    this.maxContinuousMutation.set(maxContinuousMutation);
 	}
 
 	public DoubleProperty maxContinuousMutationProperty() {
-	    return maxContinuousMutationProperty;
+	    return maxContinuousMutation;
 	}
 }

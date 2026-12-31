@@ -2,13 +2,14 @@ package coevolution.environment;
 
 import coevolution.life.Creature;
 import java.util.function.Predicate;
+import java.util.ArrayList;
 
 public class World {
 	
 	public void step() {
 		if (isEveryCreatureAsleep()) {
 			night();
-			for (Creature creature : this.getCreatures()) {
+			for (Creature creature : new ArrayList<Creature>(this.getCreatures())) {
 				creature.wakeUp();
 			}
 		}
@@ -26,7 +27,7 @@ public class World {
 	}
 	
 	private void night() {
-		for (Creature creature : this.getCreatures()) {
+		for (Creature creature : new ArrayList<Creature>(this.getCreatures())) {
 			creature.resetEnergy();
 		}
 	}

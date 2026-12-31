@@ -25,11 +25,6 @@ public class Creature {
 			this.fallAsleep();
 			return;
 		}
-		if (getEnergy() < getEnergyToShelter() + 2*getStepCost(getSpeed()) && this.hasNecesities()) {
-			// if not enough energy to set next step and still get to edge, then go to edge now.
-			moveToShelter(getSpeed());
-			return;
-		}
 		original();
 	}
 	

@@ -8,6 +8,7 @@ public class CentralConfig {
 
     public CentralConfig() {
         this.sleepEnergyRecoveryPerTick = new SimpleDoubleProperty(2);
+        addConfig("sleepEnergyRecoveryPerTick", this.sleepEnergyRecoveryPerTick);
     }
 
     public double getSleepEnergyRecoveryPerTick() {

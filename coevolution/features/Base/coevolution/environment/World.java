@@ -56,21 +56,13 @@ public class World {
 		return creatures;
 	}
 	
-	public boolean isInWorld(Entity entity) {
-    	throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
-    }
-	
-	public boolean isInWorld(double coordX, double coordY) {
-		throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
-	}
-    
-    public double getDirectionToEdge(Entity entity) {
-    	throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
-    }
-    
-    public double getDirectionToCenter(Entity entity) {
-    	throw new NotImplementedException("Feature Worldshape is circle or square should be enabled");
-    }
+	// The following methods need to be implemented by some worldShape:
+	/*
+	public boolean isInWorld(Entity entity) {}
+	public boolean isInWorld(double coordX, double coordY) {}
+    public double getDirectionToEdge(Entity entity) {}
+    public double getDirectionToCenter(Entity entity) {}
+    */
 	
 	//listener handler
 	public void addListener(WorldListener listener) {

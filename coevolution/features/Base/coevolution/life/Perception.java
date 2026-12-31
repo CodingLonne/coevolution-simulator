@@ -2,7 +2,6 @@ package coevolution.life;
 
 import coevolution.environment.Entity;
 import coevolution.environment.World;
-import coevolution.life.Creature;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

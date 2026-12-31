@@ -24,6 +24,11 @@ public class Creature {
     }
     
     private void reactDesire(Entity desire) {
+    	if ((this.getLastAction().equals("go to necessity") || this.getLastAction().equals("go to desire")) && 
+    			desire instanceof Creature && desire == this.getLastFocus() && 
+				considerQuitingHunt(this.distanceTo(desire), this.getLastDistanceToFocus())) {
+			this.startIgnoring(desire);
+		}
     	original(desire);
     }
     

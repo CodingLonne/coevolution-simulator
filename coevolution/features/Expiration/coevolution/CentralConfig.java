@@ -1,25 +1,37 @@
 package coevolution;
 
 public class CentralConfig {
-  private IntegerProperty minFoodExpirationTimeProperty;
-  private IntegerProperty maxFoodExpirationTimeProperty;
+  private IntegerProperty minFoodExpirationTime;
+  private IntegerProperty maxFoodExpirationTime;
 
   public CentralConfig() {
-	  this.minFoodExpirationTimeProperty = new SimpleIntegerProperty(1000);
-	  this.maxFoodExpirationTimeProperty = new SimpleIntegerProperty(2000);
+    this.minFoodExpirationTime = new SimpleIntegerProperty(1000);
+    this.maxFoodExpirationTime = new SimpleIntegerProperty(2000);
+    addConfig("minFoodExpirationTime", this.minFoodExpirationTime);
+    addConfig("maxFoodExpirationTime", this.maxFoodExpirationTime);
   }
-  
+
   public int getMinFoodExpirationTime() {
-  	return minFoodExpirationTimeProperty.get();
+    return minFoodExpirationTime.get();
   }
+
+  public void setMinFoodExpirationTime(int minFoodExpirationTime) {
+    this.minFoodExpirationTime.set(minFoodExpirationTime);
+  }
+
+  public IntegerProperty minFoodExpirationTimeProperty() {
+    return minFoodExpirationTime;
+  }
+
   public int getMaxFoodExpirationTime() {
-  	return maxFoodExpirationTimeProperty.get();
+    return maxFoodExpirationTime.get();
   }
-  
-  public void setMinFoodExpirationTimeProperty(int minFoodExpirationTime) {
-  	minFoodExpirationTimeProperty.set(minFoodExpirationTime);
+
+  public void setMaxFoodExpirationTime(int maxFoodExpirationTime) {
+    this.maxFoodExpirationTime.set(maxFoodExpirationTime);
   }
-  public void setMaxFoodExpirationTimeProperty(int maxFoodExpirationTime) {
-  	maxFoodExpirationTimeProperty.set(maxFoodExpirationTime);
+
+  public IntegerProperty maxFoodExpirationTimeProperty() {
+    return maxFoodExpirationTime;
   }
 }

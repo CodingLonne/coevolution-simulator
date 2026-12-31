@@ -5,6 +5,7 @@ public class WaterPond extends Structure {
 	
 	public WaterPond(World world, double x, double y) {
 		super(world, x, y, world.getConfig().getWaterPondRadius());
+		radiusProperty().bind(world.getConfig().waterPondRadiusProperty());
 	}
 	
 }

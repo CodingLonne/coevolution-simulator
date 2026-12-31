@@ -1,38 +1,42 @@
+package coevolution;
+
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class CentralConfig {
-    private DoubleProperty fullEnergyProperty;
-    private DoubleProperty creatureDensityProperty;
+    private DoubleProperty fullEnergy;
+    private DoubleProperty creatureDensity;
 
     public CentralConfig() {
-        this.fullEnergyProperty = new SimpleDoubleProperty(2000);
-        this.creatureDensityProperty = new SimpleDoubleProperty(0.0001);
+        this.fullEnergy = new SimpleDoubleProperty(2000);
+        this.creatureDensity = new SimpleDoubleProperty(0.0001);
+        addConfig("fullEnergy", this.fullEnergy);
+        addConfig("creatureDensity", this.creatureDensity);
     }
 
     public double getFullEnergy() {
-        return fullEnergyProperty.get();
+        return fullEnergy.get();
     }
 
-    public void setFullEnergy(double startEnergy) {
-    	fullEnergyProperty.set(startEnergy);
+    public void setFullEnergy(double fullEnergy) {
+    	this.fullEnergy.set(fullEnergy);
     }
 
     public DoubleProperty fullEnergyProperty() {
-        return fullEnergyProperty;
+        return fullEnergy;
     }
 
     public double getCreatureDensity() {
-        return creatureDensityProperty.get();
+        return creatureDensity.get();
     }
 
     public void setCreatureDensity(double creatureDensity) {
-        creatureDensityProperty.set(creatureDensity);
+        this.creatureDensity.set(creatureDensity);
     }
 
     public DoubleProperty creatureDensityProperty() {
-        return creatureDensityProperty;
+        return creatureDensity;
     }
 }

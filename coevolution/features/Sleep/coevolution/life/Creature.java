@@ -6,12 +6,17 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 
 public class Creature {
-    BooleanProperty isSleeping = new SimpleBooleanProperty(true);
+    private BooleanProperty isSleeping = new SimpleBooleanProperty(true);
     
     // don't move/think if asleep
     public void step() {
 	    if (this.isSleeping()) {
 			this.sleep();
+			return;
+		}
+	    if (getEnergy() < getEnergyToShelter() + 2*getStepCost(getSpeed()) && this.hasNecesities()) {
+			// if not enough energy to set next step and still get to edge, then go to edge now.
+			moveToShelter(getSpeed());
 			return;
 		}
 	    original();

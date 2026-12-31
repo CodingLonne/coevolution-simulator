@@ -20,10 +20,12 @@ public class Perception {
     	return filterPerceivedAnythings(foodStream);
     }
     
+    @SuppressWarnings("unused")
     private List<Food> getSeenFoods() {
     	return seenFoods;
     }
     
+    @SuppressWarnings("unused")
     private Food getClosestFood() {
     	return this.seenFoods.stream().sorted(byDistance).findFirst().orElse(null);
     }

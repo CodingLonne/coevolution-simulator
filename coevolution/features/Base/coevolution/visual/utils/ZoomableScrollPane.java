@@ -26,8 +26,8 @@ public class ZoomableScrollPane extends ScrollPane {
         setContent(outerNode(zoomNode));
 
         setPannable(true);
-//        setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-//        setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         setFitToHeight(true); //center
         setFitToWidth(true); //center
 

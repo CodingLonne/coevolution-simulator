@@ -3,51 +3,53 @@
 	<feature automatic="selected" name="coevolution"/>
 	<feature automatic="selected" name="Base"/>
 	<feature automatic="selected" name="WorldShape"/>
-	<feature manual="selected" name="Circle"/>
-	<feature automatic="unselected" name="Square"/>
+	<feature automatic="unselected" name="Circle"/>
+	<feature manual="selected" name="Square"/>
 	<feature automatic="selected" name="Reproduction"/>
+	<feature automatic="selected" name="ReproductionKind"/>
 	<feature manual="selected" name="AsexualReproduction"/>
 	<feature automatic="unselected" name="SexualReproduction"/>
 	<feature automatic="selected" name="BirthTime"/>
 	<feature automatic="unselected" name="BirthBeforeSleep"/>
-	<feature manual="selected" name="BirthAtWakeUpContinueSleep"/>
-	<feature automatic="unselected" name="BirthRightAway"/>
-	<feature automatic="selected" manual="selected" name="ShortTermMemory"/>
-	<feature automatic="selected" manual="selected" name="ShortTermMemorySleep"/>
-	<feature automatic="selected" manual="selected" name="Ignoring"/>
+	<feature automatic="unselected" name="BirthAtWakeUp"/>
+	<feature manual="selected" name="BirthRightAway"/>
+	<feature automatic="unselected" name="ShortTermMemory"/>
+	<feature automatic="unselected" name="ShortTermMemorySleep"/>
+	<feature automatic="unselected" name="Ignoring"/>
 	<feature automatic="selected" name="Energy"/>
+	<feature automatic="selected" name="Sleep"/>
+	<feature manual="selected" name="Naps"/>
+	<feature automatic="unselected" name="NightSleep"/>
 	<feature automatic="selected" manual="selected" name="Food"/>
-	<feature automatic="selected" manual="selected" name="FoodRequirementReproduction"/>
+	<feature automatic="selected" name="FoodRequirementReproduction"/>
 	<feature automatic="selected" manual="selected" name="FoodDistributionMethods"/>
 	<feature manual="selected" name="Expiration"/>
 	<feature name="MorningRespawn"/>
 	<feature automatic="unselected" name="FoodAllAtOnce"/>
-	<feature automatic="selected" manual="selected" name="FoodFromPrey"/>
-	<feature automatic="selected" manual="selected" name="Hunting"/>
-	<feature manual="selected" name="SizeBasedHunting"/>
-	<feature automatic="selected" manual="selected" name="DisengageHunt"/>
-	<feature automatic="selected" manual="selected" name="Sleep"/>
-	<feature manual="selected" name="Naps"/>
-	<feature automatic="unselected" name="NightSleep"/>
+	<feature automatic="unselected" name="FoodFromPrey"/>
+	<feature automatic="unselected" name="Hunting"/>
+	<feature automatic="unselected" name="SizeBasedHunting"/>
+	<feature automatic="unselected" name="DisengageHunt"/>
 	<feature automatic="selected" manual="selected" name="Genetics"/>
 	<feature manual="selected" name="SpeedGene"/>
-	<feature automatic="selected" manual="selected" name="SizeGene"/>
+	<feature name="SizeGene"/>
 	<feature manual="selected" name="SenseGene"/>
-	<feature manual="selected" name="HuntingGene"/>
-	<feature manual="selected" name="DisengageHuntGene"/>
-	<feature automatic="selected" manual="selected" name="ContinuousGenes"/>
+	<feature name="HuntingGene"/>
+	<feature automatic="unselected" name="DisengageHuntGene"/>
+	<feature automatic="selected" name="ContinuousGenes"/>
 	<feature automatic="unselected" name="BasicMutation"/>
 	<feature manual="selected" name="NormalDistributionMutation"/>
-	<feature automatic="selected" manual="selected" name="EnumGenes"/>
+	<feature name="EnumGenes"/>
 	<feature automatic="selected" name="LiveConfig"/>
 	<feature automatic="selected" manual="selected" name="Structures"/>
 	<feature manual="selected" name="Shelters"/>
-	<feature automatic="selected" name="ShelterProtection"/>
-	<feature automatic="selected" manual="selected" name="WaterPond"/>
-	<feature manual="selected" name="WaterNeed"/>
+	<feature automatic="unselected" name="ShelterProtection"/>
+	<feature manual="selected" name="WaterPond"/>
+	<feature name="WaterNeed"/>
 	<feature automatic="selected" name="NoFoodInPonds"/>
 	<feature automatic="selected" manual="selected" name="Infographics"/>
-	<feature manual="selected" name="List"/>
+	<feature name="CreatureList"/>
 	<feature manual="selected" name="Graph"/>
 	<feature manual="selected" name="Histogram"/>
+	<feature manual="selected" name="ConfigFromFile"/>
 </configuration>

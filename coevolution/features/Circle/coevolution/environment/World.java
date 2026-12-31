@@ -1,7 +1,6 @@
 package coevolution.environment;
 
 import coevolution.CentralConfig;
-import coevolution.environment.Entity;
 import coevolution.life.Creature;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -13,6 +12,7 @@ public class World {
     
     public World(CentralConfig config) {
         radiusProperty = new SimpleDoubleProperty(config.getWorldSize());
+        radiusProperty.bind(config.worldSizeProperty());
     }
 
     // spawn n creatures equally spaced along the edge

@@ -1,21 +1,25 @@
+package coevolution;
+
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
-    private SimpleDoubleProperty worldSizeProperty;
+    private DoubleProperty worldSize;
 
     public CentralConfig() {
-        this.worldSizeProperty = new SimpleDoubleProperty(500);
+        this.worldSize = new SimpleDoubleProperty(500);
+        addConfig("worldSize", this.worldSize);
     }
 
     public double getWorldSize() {
-        return worldSizeProperty.get();
+        return worldSize.get();
     }
 
     public void setWorldSize(double worldSize) {
-        worldSizeProperty.set(worldSize);
+        this.worldSize.set(worldSize);
     }
 
     public SimpleDoubleProperty worldSizeProperty() {
-        return worldSizeProperty;
+        return worldSize;
     }
 }

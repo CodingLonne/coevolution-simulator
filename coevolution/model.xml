@@ -13,33 +13,40 @@
 	<struct>
 		<and abstract="true" mandatory="true" name="coevolution">
 			<feature mandatory="true" name="Base"/>
-			<alt mandatory="true" name="WorldShape">
+			<alt abstract="true" mandatory="true" name="WorldShape">
 				<graphics key="collapsed" value="false"/>
 				<feature name="Circle"/>
 				<feature name="Square"/>
 			</alt>
 			<and mandatory="true" name="Reproduction">
 				<graphics key="collapsed" value="false"/>
-				<feature name="AsexualReproduction"/>
-				<feature name="SexualReproduction"/>
-				<alt mandatory="true" name="BirthTime">
+				<alt abstract="true" mandatory="true" name="ReproductionKind">
+					<feature name="AsexualReproduction"/>
+					<feature name="SexualReproduction"/>
+				</alt>
+				<alt abstract="true" mandatory="true" name="BirthTime">
 					<graphics key="collapsed" value="false"/>
 					<feature name="BirthBeforeSleep"/>
-					<feature name="BirthAtWakeUpContinueSleep"/>
+					<feature name="BirthAtWakeUp"/>
 					<feature name="BirthRightAway"/>
 				</alt>
 			</and>
-			<and name="ShortTermMemory">
+			<and hidden="true" name="ShortTermMemory">
 				<graphics key="collapsed" value="false"/>
-				<feature name="ShortTermMemorySleep"/>
+				<feature hidden="true" name="ShortTermMemorySleep"/>
 				<feature name="Ignoring"/>
 			</and>
 			<and mandatory="true" name="Energy">
 				<graphics key="collapsed" value="false"/>
+				<alt name="Sleep">
+					<graphics key="collapsed" value="false"/>
+					<feature name="Naps"/>
+					<feature name="NightSleep"/>
+				</alt>
 				<and name="Food">
 					<graphics key="collapsed" value="false"/>
-					<feature mandatory="true" name="FoodRequirementReproduction"/>
-					<or name="FoodDistributionMethods">
+					<feature hidden="true" mandatory="true" name="FoodRequirementReproduction"/>
+					<or abstract="true" name="FoodDistributionMethods">
 						<graphics key="collapsed" value="false"/>
 						<feature name="Expiration"/>
 						<and name="MorningRespawn">
@@ -47,18 +54,13 @@
 							<feature name="FoodAllAtOnce"/>
 						</and>
 					</or>
-					<feature name="FoodFromPrey"/>
+					<feature hidden="true" name="FoodFromPrey"/>
 				</and>
 				<and name="Hunting">
 					<graphics key="collapsed" value="false"/>
 					<feature name="SizeBasedHunting"/>
 					<feature name="DisengageHunt"/>
 				</and>
-				<alt name="Sleep">
-					<graphics key="collapsed" value="false"/>
-					<feature name="Naps"/>
-					<feature name="NightSleep"/>
-				</alt>
 			</and>
 			<and name="Genetics">
 				<graphics key="collapsed" value="false"/>
@@ -67,28 +69,32 @@
 				<feature name="SenseGene"/>
 				<feature name="HuntingGene"/>
 				<feature name="DisengageHuntGene"/>
-				<alt name="ContinuousGenes">
+				<alt abstract="true" name="ContinuousGenes">
 					<graphics key="collapsed" value="false"/>
 					<feature name="BasicMutation"/>
 					<feature name="NormalDistributionMutation"/>
 				</alt>
-				<feature name="EnumGenes"/>
+				<feature hidden="true" name="EnumGenes"/>
 			</and>
-			<feature mandatory="true" name="LiveConfig"/>
 			<and name="Structures">
+				<graphics key="collapsed" value="false"/>
 				<and name="Shelters">
+					<graphics key="collapsed" value="false"/>
 					<feature hidden="true" name="ShelterProtection"/>
 				</and>
 				<and name="WaterPond">
+					<graphics key="collapsed" value="false"/>
 					<feature name="WaterNeed"/>
 					<feature hidden="true" name="NoFoodInPonds"/>
 				</and>
 			</and>
 			<or name="Infographics">
-				<feature name="List"/>
+				<graphics key="collapsed" value="false"/>
+				<feature name="CreatureList"/>
 				<feature name="Graph"/>
 				<feature name="Histogram"/>
 			</or>
+			<feature name="ConfigFromFile"/>
 		</and>
 	</struct>
 	<constraints>
@@ -130,15 +136,6 @@
 		</rule>
 		<rule>
 			<eq>
-				<conj>
-					<var>Food</var>
-					<var>Hunting</var>
-				</conj>
-				<var>FoodFromPrey</var>
-			</eq>
-		</rule>
-		<rule>
-			<eq>
 				<var>HuntingGene</var>
 				<var>EnumGenes</var>
 			</eq>
@@ -153,26 +150,15 @@
 			</eq>
 		</rule>
 		<rule>
-			<imp>
+			<eq>
 				<var>DisengageHunt</var>
 				<var>Ignoring</var>
-			</imp>
+			</eq>
 		</rule>
 		<rule>
 			<imp>
 				<var>DisengageHuntGene</var>
 				<var>DisengageHunt</var>
-			</imp>
-		</rule>
-		<rule>
-			<imp>
-				<var>Reproduction</var>
-				<eq>
-					<var>SexualReproduction</var>
-					<not>
-						<var>AsexualReproduction</var>
-					</not>
-				</eq>
 			</imp>
 		</rule>
 		<rule>
@@ -207,56 +193,73 @@
 				<var>NightSleep</var>
 			</imp>
 		</rule>
+		<rule>
+			<imp>
+				<var>BirthAtWakeUp</var>
+				<var>NightSleep</var>
+			</imp>
+		</rule>
+		<rule>
+			<eq>
+				<var>ShortTermMemory</var>
+				<var>DisengageHunt</var>
+			</eq>
+		</rule>
+		<rule>
+			<eq>
+				<conj>
+					<var>Food</var>
+					<var>Hunting</var>
+				</conj>
+				<var>FoodFromPrey</var>
+			</eq>
+		</rule>
 	</constraints>
 	<featureOrder userDefined="true">
 		<feature name="Base"/>
-		<feature name="Energy"/>
-		<feature name="Sleep"/>
-		<feature name="Naps"/>
-		<feature name="BirthAtWakeUpContinueSleep"/>
-		<feature name="NightSleep"/>
+		<feature name="Circle"/>
+		<feature name="Square"/>
 		<feature name="Reproduction"/>
 		<feature name="AsexualReproduction"/>
 		<feature name="SexualReproduction"/>
+		<feature name="BirthBeforeSleep"/>
+		<feature name="BirthAtWakeUp"/>
+		<feature name="BirthRightAway"/>
+		<feature name="ShortTermMemory"/>
+		<feature name="ShortTermMemorySleep"/>
+		<feature name="Ignoring"/>
+		<feature name="Energy"/>
+		<feature name="Sleep"/>
+		<feature name="Naps"/>
+		<feature name="NightSleep"/>
 		<feature name="Food"/>
-		<feature name="Hunting"/>
-		<feature name="WaterNeed"/>
-		<feature name="Genetics"/>
-		<feature name="ContinuousGenes"/>
-		<feature name="BasicMutation"/>
-		<feature name="NormalDistributionMutation"/>
-		<feature name="SpeedGene"/>
-		<feature name="SizeGene"/>
-		<feature name="SenseGene"/>
-		<feature name="WorldShape"/>
-		<feature name="Circle"/>
-		<feature name="Square"/>
-		<feature name="LiveConfig"/>
 		<feature name="FoodRequirementReproduction"/>
-		<feature name="Infographics"/>
-		<feature name="HuntingGene"/>
-		<feature name="FoodFromPrey"/>
-		<feature name="SizeBasedHunting"/>
-		<feature name="FoodDistributionMethods"/>
 		<feature name="Expiration"/>
 		<feature name="MorningRespawn"/>
 		<feature name="FoodAllAtOnce"/>
-		<feature name="EnumGenes"/>
-		<feature name="Ignoring"/>
-		<feature name="ShortTermMemory"/>
-		<feature name="ShortTermMemorySleep"/>
+		<feature name="FoodFromPrey"/>
+		<feature name="Hunting"/>
+		<feature name="SizeBasedHunting"/>
 		<feature name="DisengageHunt"/>
-		<feature name="BirthTime"/>
-		<feature name="BirthBeforeSleep"/>
-		<feature name="BirthRightAway"/>
+		<feature name="Genetics"/>
+		<feature name="SpeedGene"/>
+		<feature name="SizeGene"/>
+		<feature name="SenseGene"/>
+		<feature name="HuntingGene"/>
 		<feature name="DisengageHuntGene"/>
-		<feature name="Histogram"/>
-		<feature name="List"/>
-		<feature name="WaterPond"/>
-		<feature name="Graph"/>
+		<feature name="BasicMutation"/>
+		<feature name="NormalDistributionMutation"/>
+		<feature name="EnumGenes"/>
+		<feature name="Structures"/>
 		<feature name="Shelters"/>
 		<feature name="ShelterProtection"/>
-		<feature name="Structures"/>
+		<feature name="WaterPond"/>
+		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
+		<feature name="Infographics"/>
+		<feature name="CreatureList"/>
+		<feature name="Graph"/>
+		<feature name="Histogram"/>
+		<feature name="ConfigFromFile"/>
 	</featureOrder>
 </featureModel>

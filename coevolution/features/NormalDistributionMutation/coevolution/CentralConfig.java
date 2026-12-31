@@ -4,20 +4,21 @@ import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public class CentralConfig {
-	private DoubleProperty standardDeviationMutationProperty;
+	private DoubleProperty standardDeviationMutation;
 	public CentralConfig() {
-	    this.standardDeviationMutationProperty = new SimpleDoubleProperty(0.1);
+	    this.standardDeviationMutation = new SimpleDoubleProperty(0.1);
+		addConfig("standardDeviationMutation", this.standardDeviationMutation);
 	}
 
 	public double getStandardDeviationMutation() {
-	    return standardDeviationMutationProperty.get();
+	    return standardDeviationMutation.get();
 	}
 
 	public void setStandardDeviationMutation(double standardDeviationMutation) {
-	    standardDeviationMutationProperty.set(standardDeviationMutation);
+	    this.standardDeviationMutation.set(standardDeviationMutation);
 	}
 
 	public DoubleProperty standardDeviationMutationProperty() {
-	    return standardDeviationMutationProperty;
+	    return standardDeviationMutation;
 	}
 }

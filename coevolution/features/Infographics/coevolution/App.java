@@ -1,15 +1,16 @@
+package coevolution;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import coevolution.visual.GraphPane;
-import javafx.scene.shape.Circle;
+import javafx.scene.layout.BorderPane;
 
 public class App extends Application{
-	public static HBox makeWorld(World world) {
-		HBox hbox = original(world);
+	public static BorderPane makeWorld(World world) {
+		BorderPane borderPane = original(world);
 		GraphPane graph = new GraphPane(world);
-		hbox.getChildren().add(graph);
-		return hbox;
+		borderPane.setRight(graph);
+		return borderPane;
 	}
 }
