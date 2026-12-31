@@ -1,12 +1,21 @@
 package coevolution.life;
 
+import coevolution.environment.World;
 import coevolution.life.resources.Resources;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 
 public class Creature {
-    private BooleanProperty isSleeping = new SimpleBooleanProperty(true);
+    private BooleanProperty isSleeping;
+    
+    public Creature(World world, double x, double y, double lookingAt) {
+    	if (this.isSafeSleepPlace()) {
+    		this.isSleeping = new SimpleBooleanProperty(true);
+    	} else {
+    		this.isSleeping = new SimpleBooleanProperty(false);
+    	}
+    }
     
     // don't move/think if asleep
     public void step() {

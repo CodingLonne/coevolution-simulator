@@ -157,3 +157,4 @@ From the base folder, go into the `coevolution` folder and execute `mvn clean co
 * Add corpses of dead creatures when they die (improves hunting)
 * Add gene that decides how many energy is put into offspring and ability for creature to distribute energy among offspring unequally
 * add gene for variable speed per situation 
+* newborns get added to shelter of parent
