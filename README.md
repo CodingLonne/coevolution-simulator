@@ -96,47 +96,48 @@ There are a few features that interact with configs. One of these is the `Config
 
 ### Runtime Configs
 The runtime configs are all the configs which can be manipulated during runtime or via a configurations-yml file. These are usually numerical values. Here they are all listed:
-* `fps`: This parameter determines the amount of frames (or `step`-calls) per second.
-* `defaultRadius`: This parameter determines the radius that get spawned in initially.
-* `defaultSpeed`: This parameter determines the speed that get spawned in initially.
-* `defaultSense`: When sense is enabled, this parameter determines the sense that creatures get spawned with initially.
-* `worldSize`: This parameter determines the radius of the world when it is circular or square.
+* `fps`: The amount of frames (or `step`-calls) per second.
+* `defaultRadius`: The default radius of creatures before evolution.
+* `defaultSpeed`: The default speed of creatures before evolution.
+* `defaultSense`: The default sense of creatures before evolution, but only when the `SenseGene` is enabled.
+* `worldSize`: The radius of the world when it is circular or half the width/height when it is square.
 #### Breeding configs
-* `litterSize`: This parameter determines the amount of children a creature is able to get in 1 labour. This only applies when birth time is not set to immediately, because then the birth limitation is based on cooldown instead.
-* `birthCooldown`: This parameter determines the cooldown between birthing children.
-* `foodRequiredPerReproduction`: This parameter determines the amount of food needed for reproduction.
+* `litterSize`: The maximum amount of children per labour. This only applies when birth time is not set to immediately, because in that case the birth limitation measure is based on a cooldown instead.
+* `birthCooldown`: The cooldown between birthing children, when birth time is set to immediately.
+* `foodRequiredPerReproduction`: The amount of food needed for reproduction.
+
 #### Mutation configs
-* `maxContinuousMutation`: This parameter determines the maximum offset a mutation can give to a gene. This only applies when `BasicMutation` is selected.
-* `standardDeviationMutation`: This parameter determines the standard deviation of the mutation. This only applies when `NormalDistributionMutation` is selected.
-* `enumMutationChance`: This parameter determines how likely an enum-based gene is to change value.
+* `maxContinuousMutation`: The maximum offset a mutation can give to a gene. This only applies when `BasicMutation` is selected.
+* `standardDeviationMutation`: The standard deviation of the mutation. This only applies when `NormalDistributionMutation` is selected.
+* `enumMutationChance`: The likelihood of an enum-based gene changing value.
 
 #### Energy configs
-* `fullEnergy`: This parameter determines the maximum energy a creature is able to charge to.
+* `fullEnergy`: The maximum energy a creature is able to charge to.
 * `creatureDensity`: This parameter influences the energy use per step for creatures. Since energy consumption is based on the kinetic formula `0.5*m*v^2`, we need the creature density to convert from radius/size to mass.
-* `foodEnergyValue`: Optionally food can restore energy to its consumer. This parameter determines how much.
-* `senseCostPerUnit`: This parameter determines how much energy seeing further costs per step.
+* `foodEnergyValue`: The amount of energy eating a food piece restores.
+* `senseCostPerUnit`: The amount of energy seeing 1 unit further costs. 
 
 #### Resource configs
-* `foodRequiredForSurvival`: This parameter determines the amount of food needed to survive sleep.
-* `waterRequiredForSurvival`: This parameter determines the amount of water needed to survive sleep.
-* `foodSpawnChancePerTick`: This parameter determines the chance that food spawns per tick.
-* `maxFoodSpawned`: This parameter determines the max amount of food that gets to exist at once.
-* `minFoodExpirationTime`: This parameter determines the minimal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
-* `minFoodExpirationTime`: This parameter determines the maximal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
+* `foodRequiredForSurvival`: The amount of food needed to survive sleep.
+* `waterRequiredForSurvival`: The amount of water needed to survive sleep.
+* `foodSpawnChancePerTick`: The chance that food spawns per tick.
+* `maxFoodSpawned`: The max amount of food that gets to exist at once.
+* `minFoodExpirationTime`: The minimal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
+* `minFoodExpirationTime`: The maximal time food exists before expiring. (Only when the `Expiration`-feature is enabled)
 * `minPreyFoodValue`: The base amount of food prey gives.
 
 #### Hunting configs
-* `maxPreySize`: This parameter determines the maximum size that a hunter is allowed to hunt. If set to 1, a hunter is only allowed to hunt smaller creatures.
+* `maxPreySize`: The maximum size of prey that a hunter is allowed to hunt. If set to 1, a hunter is only allowed to hunt strictly smaller creatures.
 
 #### Sleeping configs
 * `sleepEnergyRecoveryPerTick`: The amount of energy that gets recovered per tick when napping.
 
 #### Structures
-* `defaultShelterRadius`: This parameter determines the size of shelters.
-* `shelterCapacity`: This parameter determines the amount of creatures a shelter can house.
-* `shelterCount`: This parameter determines how many shelters get spawned.
-* `waterPondRadius`: This parameter determines the size of the water ponds.
-* `waterPondCount`: This parameter determines how many water ponds get spawned.
+* `defaultShelterRadius`: The size of shelters.
+* `shelterCapacity`: The amount of creatures a shelter can house.
+* `shelterCount`: The amount of shelters that get spawned.
+* `waterPondRadius`: The size of the water ponds.
+* `waterPondCount`: The amount of water ponds that get spawned.
 
 #### Visual configs
 * `defaultFoodRadius`: The radius of food
