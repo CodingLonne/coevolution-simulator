@@ -11,6 +11,7 @@ import java.lang.String;
 import java.lang.Object;
 import java.util.List;
 import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.HashMap;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.Yaml;
@@ -85,7 +86,7 @@ public class CentralConfig {
 	}
 	
 	public void writeInFile(String filepath) throws IOException {
-		Map<String, Object> dataMap = new HashMap<String, Object>();
+		Map<String, Object> dataMap = new LinkedHashMap<String, Object>();
 		for (String key : allPossibleConfigNames) {
 			Object configProperty = getConfig(key);
 			if (configProperty instanceof DoubleProperty) {
