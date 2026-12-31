@@ -18,7 +18,7 @@ public class MoveableEntity {
 		if (getBlockingWaterPond(alongShore, speed) == null) {
 			original(alongShore, speed);
 		} else {
-			this.lastAngle = dir + Math.PI;
+			original(dir + Math.PI, speed);
 		}
 	}
 	
