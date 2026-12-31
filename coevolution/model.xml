@@ -76,7 +76,6 @@
 				</alt>
 				<feature hidden="true" name="EnumGenes"/>
 			</and>
-			<feature mandatory="true" name="LiveConfig"/>
 			<and name="Structures">
 				<graphics key="collapsed" value="false"/>
 				<and name="Shelters">
@@ -224,24 +223,24 @@
 		<feature name="AsexualReproduction"/>
 		<feature name="SexualReproduction"/>
 		<feature name="BirthBeforeSleep"/>
+		<feature name="BirthAtWakeUp"/>
 		<feature name="BirthRightAway"/>
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="Ignoring"/>
 		<feature name="Energy"/>
+		<feature name="Sleep"/>
+		<feature name="Naps"/>
+		<feature name="NightSleep"/>
 		<feature name="Food"/>
 		<feature name="FoodRequirementReproduction"/>
 		<feature name="Expiration"/>
+		<feature name="MorningRespawn"/>
+		<feature name="FoodAllAtOnce"/>
 		<feature name="FoodFromPrey"/>
 		<feature name="Hunting"/>
 		<feature name="SizeBasedHunting"/>
 		<feature name="DisengageHunt"/>
-		<feature name="Sleep"/>
-		<feature name="Naps"/>
-		<feature name="NightSleep"/>
-		<feature name="MorningRespawn"/>
-		<feature name="FoodAllAtOnce"/>
-		<feature name="BirthAtWakeUp"/>
 		<feature name="Genetics"/>
 		<feature name="SpeedGene"/>
 		<feature name="SizeGene"/>
@@ -251,7 +250,6 @@
 		<feature name="BasicMutation"/>
 		<feature name="NormalDistributionMutation"/>
 		<feature name="EnumGenes"/>
-		<feature name="LiveConfig"/>
 		<feature name="Structures"/>
 		<feature name="Shelters"/>
 		<feature name="ShelterProtection"/>
@@ -259,9 +257,9 @@
 		<feature name="WaterNeed"/>
 		<feature name="NoFoodInPonds"/>
 		<feature name="Infographics"/>
+		<feature name="CreatureList"/>
 		<feature name="Graph"/>
 		<feature name="Histogram"/>
 		<feature name="ConfigFromFile"/>
-		<feature name="CreatureList"/>
 	</featureOrder>
 </featureModel>
