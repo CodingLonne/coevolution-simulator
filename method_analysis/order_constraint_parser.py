@@ -7,6 +7,7 @@
 import sys
 import re
 from dataclasses import dataclass
+from typing import List, Tuple
 
 
 # ---------- Syntax tree ----------
@@ -19,52 +20,52 @@ from dataclasses import dataclass
 class Feature:
     name: str
 
-    def features(self):
+    def features(self) -> List[str]:
         return [self.name]
-
-    def firsts(self):
+    
+    def firsts(self) -> List[str]:
         return [self.name]
-
-    def lasts(self):
+    
+    def lasts(self) -> List[str]:
         return [self.name]
-
-    def constraints(self):
+    
+    def constraints(self) -> List[Tuple[str, str]]:
         return []
 
 
 @dataclass
 class Sum:
     """a + b + c: no order between the parts."""
-    parts: list
+    parts: List[object]
 
-    def features(self):
+    def features(self) -> List[str]:
         return [f for p in self.parts for f in p.features()]
 
-    def firsts(self):
+    def firsts(self) -> List[str]:
         return [f for p in self.parts for f in p.firsts()]
 
-    def lasts(self):
+    def lasts(self) -> List[str]:
         return [f for p in self.parts for f in p.lasts()]
 
-    def constraints(self):
+    def constraints(self) -> List[Tuple[str, str]]:
         return [c for p in self.parts for c in p.constraints()]
 
 
 @dataclass
 class Order:
     """a < b < c: each part comes before the next one."""
-    parts: list
+    parts: List[object]
 
-    def features(self):
+    def features(self) -> List[str]:
         return [f for p in self.parts for f in p.features()]
 
-    def firsts(self):
+    def firsts(self) -> List[str]:
         return self.parts[0].firsts()
 
-    def lasts(self):
+    def lasts(self) -> List[str]:
         return self.parts[-1].lasts()
 
-    def constraints(self):
+    def constraints(self) -> List[Tuple[str, str]]:
         inner = [c for p in self.parts for c in p.constraints()]
         between = [(a, b)
                    for left, right in zip(self.parts, self.parts[1:])
@@ -75,11 +76,11 @@ class Order:
 
 # ---------- Parser ----------
 
-def tokenize(text):
+def tokenize(text: str) -> List[str]:
     return re.findall(r"[A-Za-z]+|\S", text)
 
 
-def parse_sum(tokens):
+def parse_sum(tokens: List[str]):
     parts = [parse_order(tokens)]
     while tokens and tokens[0] == "+":
         tokens.pop(0)
@@ -87,7 +88,7 @@ def parse_sum(tokens):
     return parts[0] if len(parts) == 1 else Sum(parts)
 
 
-def parse_order(tokens):
+def parse_order(tokens: List[str]):
     parts = [parse_atom(tokens)]
     while tokens and tokens[0] == "<":
         tokens.pop(0)
@@ -95,7 +96,7 @@ def parse_order(tokens):
     return parts[0] if len(parts) == 1 else Order(parts)
 
 
-def parse_atom(tokens):
+def parse_atom(tokens: List[str]):
     if not tokens:
         raise SyntaxError("Unexpected end of input")
     token = tokens.pop(0)
@@ -109,7 +110,7 @@ def parse_atom(tokens):
     raise SyntaxError(f"Unexpected token {token!r}")
 
 
-def parse_line(line):
+def parse_line(line: str):
     tokens = tokenize(line)
     tree = parse_sum(tokens)
     if tokens:
@@ -117,7 +118,7 @@ def parse_line(line):
     return tree
 
 
-def parse_grammar(text):
+def parse_grammar(text: str) -> Tuple[object, List[str], List[Tuple[str, str]]]:
     """Parse one expression per line.
 
     Returns (tree, features, constraints), without duplicates.
