@@ -57,8 +57,17 @@ def write_overridden_methods(grouped_method_occurances: List[Tuple[str, str, str
         writer.writerow(["class_name", "method_name", "overriding_features"])
         writer.writerows(grouped_method_occurances)
 
+def sort_tuples(tuples: List[Tuple[str, str, str]]) -> List[Tuple[str, str, str]]:
+    return sorted(tuples)
+
+def filter_min_features(grouped: List[Tuple[str, str, str]], min_features: int) -> List[Tuple[str, str, str]]:
+    return [
+        entry for entry in grouped
+        if len(entry[2].split(";")) >= min_features
+    ]
+
 if __name__ == "__main__":
     method_occurances = get_method_occurances()
     save_method_occurances(method_occurances)
-    grouped_method_occurances = get_overridden_methods(method_occurances)
+    grouped_method_occurances = sort_tuples(filter_min_features(get_overridden_methods(method_occurances), 2))
     write_overridden_methods(grouped_method_occurances)
