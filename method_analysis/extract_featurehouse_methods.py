@@ -2,6 +2,7 @@ import csv
 import re
 import sys
 from pathlib import Path
+from typing import List, Tuple
 from feature_order import get_feature_order, order_features
 
 # modifier, optional static/return type words, method name, opening bracket
@@ -11,7 +12,7 @@ METHOD = re.compile(
 
 
 
-def get_method_occurances():
+def get_method_occurances() -> List[Tuple[str, str, str, int]]:
     # returns method occurances in the following format:
     # [(class_name, method_name, feature_name, line_number), ...]
     result = []
@@ -27,7 +28,7 @@ def get_method_occurances():
                     result.append((path.stem, match[1], feature, number))
     return result
 
-def save_method_occurances(method_occurances):
+def save_method_occurances(method_occurances: List[Tuple[str, str, str, int]]) -> None:
     with open("method_analysis/all_methods.csv", "w", newline="", encoding="utf-8") as out:
         
         writer = csv.writer(out)
@@ -36,7 +37,7 @@ def save_method_occurances(method_occurances):
         for occurance in method_occurances:
             writer.writerow(list(occurance))
 
-def get_overridden_methods(method_occurances):
+def get_overridden_methods(method_occurances: List[Tuple[str, str, str, int]]) -> List[Tuple[str, str, str]]:
     # returns [(class_name, method_name, overriding_features), ...]
     grouped = {}
     for class_name, method, feature, _ in method_occurances:
@@ -50,7 +51,7 @@ def get_overridden_methods(method_occurances):
     ]
 
 
-def write_overridden_methods(grouped_method_occurances):
+def write_overridden_methods(grouped_method_occurances: List[Tuple[str, str, str]]) -> None:
     with open("method_analysis/grouped_methods.csv", "w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
         writer.writerow(["class_name", "method_name", "overriding_features"])
