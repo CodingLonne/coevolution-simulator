@@ -229,8 +229,6 @@
 		<feature name="SexualReproduction"/>
 		<feature name="EnergyNewborns"/>
 		<feature name="EnergyFromParent"/>
-		<feature name="BirthBeforeSleep"/>
-		<feature name="BirthRightAway"/>
 		<feature name="ShortTermMemory"/>
 		<feature name="ShortTermMemorySleep"/>
 		<feature name="Ignoring"/>
@@ -243,6 +241,8 @@
 		<feature name="SizeBasedHunting"/>
 		<feature name="DisengageHunt"/>
 		<feature name="Sleep"/>
+		<feature name="BirthBeforeSleep"/>
+		<feature name="BirthRightAway"/>
 		<feature name="Naps"/>
 		<feature name="NightSleep"/>
 		<feature name="MorningRespawn"/>

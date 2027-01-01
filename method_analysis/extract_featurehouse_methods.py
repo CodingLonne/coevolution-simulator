@@ -13,7 +13,7 @@ METHOD = re.compile(
 
 def get_method_occurances():
     # returns method occurances in the following format:
-    # [(method_name, class_name, feature_name, line_number), ...]
+    # [(class_name, method_name, feature_name, line_number), ...]
     result = []
 
     features = Path("coevolution/features")
@@ -24,36 +24,36 @@ def get_method_occurances():
                 match = METHOD.match(line)
                 if match:
                     feature = path.relative_to(features).parts[0]
-                    result.append((match[1], path.stem, feature, number))
+                    result.append((path.stem, match[1], feature, number))
     return result
 
 def save_method_occurances(method_occurances):
     with open("method_analysis/all_methods.csv", "w", newline="", encoding="utf-8") as out:
         
         writer = csv.writer(out)
-        writer.writerow(["function", "class", "feature", "line"])
+        writer.writerow(["class", "function", "feature", "line"])
 
         for occurance in method_occurances:
             writer.writerow(list(occurance))
 
 def get_overridden_methods(method_occurances):
-    # returns [(method_name, class_name, overriding_features), ...]
+    # returns [(class_name, method_name, overriding_features), ...]
     grouped = {}
-    for method, class_name, feature, _ in method_occurances:
-        grouped.setdefault((method, class_name), set()).add(feature)
+    for class_name, method, feature, _ in method_occurances:
+        grouped.setdefault((class_name, method), set()).add(feature)
 
     feature_order = get_feature_order()
 
     return [
-        (method, class_name, ";".join(order_features(list(features), feature_order)))
-        for (method, class_name), features in grouped.items()
+        (class_name, method, ";".join(order_features(list(features), feature_order)))
+        for (class_name, method), features in grouped.items()
     ]
 
 
 def write_overridden_methods(grouped_method_occurances):
     with open("method_analysis/grouped_methods.csv", "w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out)
-        writer.writerow(["method_name", "class_name", "overriding_features"])
+        writer.writerow(["class_name", "method_name", "overriding_features"])
         writer.writerows(grouped_method_occurances)
 
 if __name__ == "__main__":

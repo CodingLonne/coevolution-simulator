@@ -17,7 +17,7 @@ ContinuousGenes,BasicMutation,NormalDistributionMutation
 EnumGenes
 Structures,Shelters,ShelterProtection
 WaterPond,WaterNeed,NoFoodInPonds
-Infographics,List,Graph,Histogram,LiveConfig
+Infographics,CreatureList,Graph,Histogram,LiveConfig
 
 ----------------------------------------------------
 order constraints per method:
@@ -35,7 +35,7 @@ Creature.wakeUp:
 Perception.getNecessities:
     Base < Food+FoodFromPrey+WaterNeed
 GraphPane.addButtons+GraphPane.update:
-    Infographics < List + Graph + Histogram
+    Infographics < CreatureList + Graph + Histogram
 World.night:
     NightSleep<MorningRespawn<FoodAllAtOnce
 World.perceive:
@@ -118,7 +118,7 @@ Base < Energy < (Food+Hunting+WaterNeed) < BirthRightAway < Sleep < ShortTermMem
 Base < WaterPond + DisengageHunt+Ignoring
 Base < Circle+Square
 Base < NightSleep < MorningRespawn < FoodAllAtOnce
-Base < Infographics < List + Graph + Histogram
+Base < Infographics < CreatureList + Graph + Histogram
 Food < NoFoodInPonds+Expiration
 AsexualReproduction < Genetics < SpeedGene+SizeGene+SenseGene+HuntingGene+DisengageHuntGene
 BasicMutation + NormalDistributionMutation
@@ -174,7 +174,7 @@ Shelters
 ShortTermMemory
 ShortTermMemorySleep
 Infographics
-List
+CreatureList
 Graph
 Histogram
 

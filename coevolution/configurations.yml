@@ -15,6 +15,7 @@ foodSpawnChancePerTick: 0.7
 maxFoodSpawned: 300
 minFoodExpirationTime: 1000
 maxFoodExpirationTime: 3000
+sleepEnergyRecoveryPerTick: 2.0
 defaultShelterRadius: 25.0
 shelterCapacity: 2
 shelterCount: 50
